@@ -151,7 +151,7 @@ def start(day: Path, work: Path, prefix: str, booted: bool = True) -> dict[str, 
         args = ["run", "-d", "--name", container, "--hostname", name, "--network", net, "--network-alias", name,
                 "--label", LABEL, "--label", f"{LABEL}.lab={prefix}", *FLAGS,
                 "-v", f"{work}:/work:ro", "-v", f"{day}:/day:ro", "-v", f"{ROOT / 'shop'}:/shop:ro", images[name]]
-        started = docker(*args, *([] if booted else ["sleep", "infinity"]))
+        started = docker(*args[:1], *([] if booted else ["--init"]), *args[1:], *([] if booted else ["sleep", "infinity"]))
         if started.code != 0:
             stop(prefix)
             raise LabError(f"{name} didn't start: {started.err.strip()}")
