@@ -6,6 +6,8 @@ Until now the pages were finished files. A shop has to *think*: look up prices, 
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 34`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 - The app is written with **Flask**, which brings a small server for testing. When you use it, Flask itself warns you not to use it for real visitors.
 - **Gunicorn** is the real one. It starts **workers**, processes that each answer requests, and replaces any that die.
 

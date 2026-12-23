@@ -6,6 +6,8 @@ On Day 30 you read a password off the wire. Today you close that hole. **HTTPS**
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 36`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 A **certificate** is an identity card for a website. It holds the site's name, its public key (Day 27's two halves again), and a signature by someone the browser already trusts, a **certificate authority** (CA). Browsers carry a list of about a hundred CAs. Today you'll be your own CA, so your browser won't trust you, but every step is the real one. Tomorrow a real one signs.
 
 ```bash

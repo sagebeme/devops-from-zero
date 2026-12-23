@@ -6,6 +6,8 @@ Last night `web-02`'s app was running and answering its port, but every page sai
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 39`, and go in with `./lab shell lb-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```
 backend webs
     balance roundrobin

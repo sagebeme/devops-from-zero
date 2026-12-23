@@ -6,6 +6,8 @@ On your phone, new software comes from an app store. On Ubuntu it comes from **a
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 11`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 sudo apt-get update                  # fetch the current LIST of packages. Installs nothing
 sudo apt-get install -y hello        # install one. -y answers "yes" for you

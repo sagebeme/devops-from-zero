@@ -6,6 +6,8 @@
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 46`, and go in with `./lab shell mon-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 Prometheus **visits** each program every few seconds, reads a page of numbers, and stores them with the time. That's called **scraping**. The page is plain text:
 
 ```

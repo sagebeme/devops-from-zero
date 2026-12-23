@@ -6,6 +6,8 @@ It's the end of the month, everyone's been paid, and one server can't keep up. Y
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 38`, and go in with `./lab shell lb-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```
 defaults
     mode http

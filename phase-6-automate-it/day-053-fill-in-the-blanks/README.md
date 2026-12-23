@@ -6,6 +6,8 @@ Five shops share the web servers now, and their settings files differ in two wor
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 53`, and go in with `./lab shell control-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **Variables** live beside the inventory. Ansible reads `group_vars/web.yml` for the group `web`, by its name:
 
 ```yaml

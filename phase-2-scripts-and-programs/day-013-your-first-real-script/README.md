@@ -12,6 +12,8 @@ The file is right there! The script was written on Windows, and Windows ends eac
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 13`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 #!/usr/bin/env bash
 # Say what the script does, in one line.

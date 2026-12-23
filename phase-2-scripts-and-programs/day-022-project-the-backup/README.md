@@ -16,6 +16,8 @@ install.sh            puts all of that in place
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 22`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 - `tar -czf OUT.tar.gz -C /srv/duka data` packs the folder `data`, squeezed. `-C` first goes to `/srv/duka`, so the archive holds `data/...` and not the full path.
 - `tar -tzf FILE > /dev/null` reads the whole archive and fails if it's damaged.
 - `set -euo pipefail` and "next door, then swap", from Day 16. A half-made backup mustn't look like a finished one.

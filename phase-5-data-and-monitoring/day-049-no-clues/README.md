@@ -6,6 +6,8 @@ Yesterday's servers at least complained. Today: a program that says only "Someth
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 49`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **`strace`** shows every request a program makes to the kernel, the heart of Linux: open this file, connect to that address. The answers include the reason for a "no".
 
 ```bash

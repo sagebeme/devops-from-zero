@@ -6,6 +6,8 @@ Pods come and go, and each new one has a new address. So who does the customer c
 
 ## What you'll use
 
+**Where:** on your laptop, with the practice cluster running. `./kube start` makes it, and then each terminal needs `eval "$(./kube env)"` once.
+
 **A Service** is one name and one address that never change, in front of all the pods with a certain label. It's Day 38's load balancer, built in:
 
 ```yaml

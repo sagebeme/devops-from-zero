@@ -6,6 +6,8 @@ You've applied for a job, and they answer: "We use Puppet." It's older than Ansi
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 55`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 A Puppet file is a **manifest** and ends in `.pp`. It's made of **resources**, the same thing as Ansible's tasks:
 
 ```puppet

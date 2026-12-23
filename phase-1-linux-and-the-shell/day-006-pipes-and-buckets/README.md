@@ -6,6 +6,8 @@ At closing time someone copies the day's takings from the screen into a notebook
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 6`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 Every program has three channels:
 
 | Channel | Number | Normally | For |

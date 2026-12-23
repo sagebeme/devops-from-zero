@@ -8,6 +8,8 @@ Then the bigger skill: answering your own questions with no internet, because th
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 3`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 cat short.txt            # print a whole file
 less long.txt            # read a page at a time. Space: next page, /word: search, q: quit

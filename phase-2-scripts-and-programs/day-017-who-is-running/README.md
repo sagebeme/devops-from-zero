@@ -6,6 +6,8 @@ The server feels slow. Something is using it, but what? A program that's running
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 17`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 ps aux                          # every process: owner, PID, %CPU, %MEM, command
 ps aux --sort=-%cpu | head      # the hungriest first

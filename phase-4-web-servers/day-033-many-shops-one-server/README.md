@@ -6,6 +6,8 @@ Duka Letu now has a blog. The old price page has moved, but customers still have
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 33`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **How Nginx picks a site.** Every request says which name it wants, in the `Host` header. Nginx compares it with each `server_name`. If none fits, it uses the `default_server` for that port, or simply the first one, which could be anybody's site.
 
 ```nginx

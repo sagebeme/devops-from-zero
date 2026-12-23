@@ -6,6 +6,8 @@ Nobody types `172.20.0.3` to buy sugar. They type a name, and something has to t
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 24`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 When you ask for a name, your machine looks in this order:
 
 1. its own small list, the file `/etc/hosts`;

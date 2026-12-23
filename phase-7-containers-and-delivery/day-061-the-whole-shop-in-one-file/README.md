@@ -6,6 +6,8 @@ A new colleague starts on Monday. To run the shop on her laptop she needs a data
 
 ## What you'll use
 
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+
 **Docker Compose** starts several containers that belong together, from one `compose.yaml`:
 
 ```yaml

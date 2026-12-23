@@ -24,6 +24,8 @@ A letter has come. No steps this time, no hints about which file goes where. Onl
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 70`, and go in with `./lab shell control-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 Everything. The servers: `control-01`, `lb-01`, `web-01`, `web-02`, `db-01`, `mon-01`.
 
 | Wish | Where you did it before |

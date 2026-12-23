@@ -17,6 +17,8 @@ Verdict: ok
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 31`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 Everything in this phase. What happens when someone opens a page:
 
 1. **Take the URL apart**: scheme, name, port, path. No port means 80 for `http` and 443 for `https`.

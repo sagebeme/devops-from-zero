@@ -6,6 +6,8 @@ Here's a real kind of disaster. A script says `cd /srv/duka/old-photos` and then
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 16`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail

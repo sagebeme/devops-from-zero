@@ -14,6 +14,8 @@ Milk 500ml,dairy,Zuri Dairy,60
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 7`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 grep milk prices.csv           # keep the lines containing "milk"
 grep -i milk prices.csv        # -i: capitals don't matter

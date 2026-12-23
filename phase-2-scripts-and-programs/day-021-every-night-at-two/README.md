@@ -6,6 +6,8 @@ The price list has to be fetched every morning before the shop opens, and the ol
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 21`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **cron.** `crontab -e` opens your own list of jobs. Each line is five time fields and a command:
 
 ```

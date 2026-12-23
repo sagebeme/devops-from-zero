@@ -8,6 +8,8 @@ A part that takes the whole shop down when it fails is a **single point of failu
 
 ## What you'll use
 
+**Where:** on your laptop, in a text editor. There's no server today.
+
 Drawings kept as text can live in Git, next to the settings, and change with them. **Mermaid** is a small language for that, and GitHub draws it for you:
 
 ```mermaid

@@ -8,6 +8,8 @@ New to Python? You'll need only the parts below. Read the example twice, and cha
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 41`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```python
 import sys                                   # tools for talking to the outside
 import requests                              # tools for talking to websites

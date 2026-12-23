@@ -6,6 +6,8 @@ The label printer's program has frozen. The stock counter is fine, but you need 
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 18`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 A **signal** is a small message to a process.
 
 | Signal | Number | Means | Can the program refuse? |

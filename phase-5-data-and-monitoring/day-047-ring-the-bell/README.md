@@ -6,6 +6,8 @@ Numbers nobody looks at are just a full disk. You need two things: a **dashboard
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 47`, and go in with `./lab shell mon-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **Alert rules** live in Prometheus:
 
 ```yaml

@@ -6,6 +6,8 @@ The shop's little website runs when you start it, and stops when you log out, wh
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 19`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 A program that systemd looks after is a **service**. The file that describes it is a **unit file**, and yours go in `/etc/systemd/system/`.
 
 ```ini

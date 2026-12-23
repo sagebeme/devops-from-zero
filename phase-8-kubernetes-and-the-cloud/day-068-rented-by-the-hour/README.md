@@ -8,6 +8,8 @@ The owner has read that "everything's in the cloud now", and that it's free. It'
 
 ## What you'll use
 
+**Where:** on your laptop. There's no server today, and you don't need a cloud account.
+
 **What's for rent.** The names differ, the things don't:
 
 | You know it as | AWS | Google Cloud | Azure |

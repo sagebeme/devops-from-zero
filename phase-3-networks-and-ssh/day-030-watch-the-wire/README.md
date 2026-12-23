@@ -8,6 +8,8 @@ Wanjiru logs in to the shop's old admin page over plain `http`. "It's fine," she
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 30`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 sudo tcpdump -i any -n port 80                 # show packets to or from port 80, live. Ctrl-C to stop
 sudo tcpdump -i any -n -c 20 -w web.pcap port 80     # save 20 packets in a file

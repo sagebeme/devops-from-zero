@@ -6,6 +6,8 @@
 
 ## What you'll use
 
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+
 ```dockerfile
 FROM python:3.14-slim                   # start from this image
 WORKDIR /app                            # work in this folder

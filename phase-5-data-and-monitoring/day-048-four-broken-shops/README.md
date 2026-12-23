@@ -6,6 +6,8 @@ Duka Letu has opened in four towns, each with its own small server. This morning
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 48`, and go in with `./lab shell kisumu`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 No new tools today. You use the ones you have, in an order. **Follow the visitor's path and find the first step that fails:**
 
 | Step | The question | How to ask |

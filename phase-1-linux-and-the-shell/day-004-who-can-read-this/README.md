@@ -6,6 +6,8 @@ Otieno, who helps on Saturdays, can read the shop's wage list. He shouldn't. And
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 4`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```
 -rwxr-x---  1 amina staff  52 Mar 1 07:00 open_shop.sh
  └┬┘└┬┘└┬┘    └─┬─┘ └─┬─┘

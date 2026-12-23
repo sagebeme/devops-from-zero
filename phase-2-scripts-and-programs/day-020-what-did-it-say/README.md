@@ -6,6 +6,8 @@
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 20`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 journalctl -u duka-till                 # everything one service said
 journalctl -u duka-till -n 20           # the last 20 lines

@@ -6,6 +6,8 @@ Wanjiru changes one character in the shop, tries the home page, and sends it liv
 
 ## What you'll use
 
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+
 **A test** is a small program that uses yours and checks the answer. With **pytest**, each function that starts with `test_` is one:
 
 ```python

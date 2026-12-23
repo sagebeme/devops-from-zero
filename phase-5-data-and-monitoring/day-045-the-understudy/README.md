@@ -6,6 +6,8 @@ A nightly backup means that if `db-01` dies at 6pm, a whole day of orders dies w
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 45`, and go in with `./lab shell db-02`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 - The **source** writes every change into its **binary log**. The **replica** reads that log over the network and does the same.
 - Each change gets a number that's unique in the world, a **GTID**. So a replica knows exactly what it has and what's missing.
 

@@ -6,6 +6,8 @@ On Day 58 you updated the shop one server at a time, and wrote every step yourse
 
 ## What you'll use
 
+**Where:** on your laptop, with the practice cluster running. `./kube start` makes it, and then each terminal needs `eval "$(./kube env)"` once.
+
 **Probes** are Kubernetes' questions to each pod (Day 39 had the first two):
 
 | Probe | The question | If the answer is no |

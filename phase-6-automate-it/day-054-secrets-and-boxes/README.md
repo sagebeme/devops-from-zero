@@ -6,6 +6,8 @@ Two problems. `site.yml` has grown until nobody wants to open it. And the shop n
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 54`, and go in with `./lab shell control-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **A role** is a folder with a fixed shape. Ansible finds each part by its place:
 
 ```

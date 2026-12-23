@@ -6,6 +6,8 @@ Every practice server you've broken in 58 days was a container. Each started in 
 
 ## What you'll use
 
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+
 Linux can start a program and limit three things:
 
 | What | How it's called | Which means |

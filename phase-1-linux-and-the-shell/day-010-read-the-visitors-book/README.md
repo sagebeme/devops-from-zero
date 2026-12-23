@@ -12,6 +12,8 @@ That's the visitor's address, the time, what they asked for, the answer's **stat
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 10`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 awk '{print $1}' access.log              # column 1 of every line
 awk '{print $9, $7}' access.log          # columns 9 and 7 with a space between

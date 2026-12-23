@@ -6,6 +6,8 @@ Tuesday, 10:14. Every customer sees `503 Service Unavailable`. Two web servers, 
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 50`, and go in with `./lab shell lb-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 The path: customer → `lb-01` (HAProxy, port 80) → `web-01` and `web-02` (the shop, port 8000) → `db-01` (MySQL, port 3306). Day 48's method, with more steps.
 
 - **Two servers never break at the same second by chance.** If both are out, look for what they share.

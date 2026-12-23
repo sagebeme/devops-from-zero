@@ -6,6 +6,8 @@ A browser hides everything: what it asked for, what came back, and who it says i
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 26`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 curl http://web-02:8000/                 # get a page
 curl -i URL                              # -i: show the answer's headers too

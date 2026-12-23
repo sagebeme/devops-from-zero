@@ -6,6 +6,8 @@ Ansible looks after what's *on* a server. But who made the server? Somebody clic
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 56`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```hcl
 terraform {
   required_providers {

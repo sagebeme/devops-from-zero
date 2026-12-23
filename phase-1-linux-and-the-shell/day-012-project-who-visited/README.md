@@ -24,6 +24,8 @@ This is the first **project**: no new commands, everything from Days 1 to 11, an
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 12`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 - Counting and ranking from Day 7, columns and conditions from Day 10, arguments from Day 4, output from Day 6.
 - The log has the same format as Day 10. It's bigger, and it has a trap: some visitors asked for `/products?page=2`. That's the same page as `/products`, so cut off everything from the `?` on. `sed 's/?.*//'` does it.
 - `awk '{print "  " $1, $2}'` turns `uniq -c`'s wide spacing into two spaces, the count, one space and the page.

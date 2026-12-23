@@ -6,6 +6,8 @@ Until now `./lab shell` carried you into the servers by magic. Real servers are 
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 27`, and go in with `./lab shell admin-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 A key comes in two halves:
 
 - the **private key** (`~/.ssh/duka`) stays on your machine. Never copy it, email it, or put it in Git. Whoever has it *is* you.

@@ -6,6 +6,8 @@ Tuesday's outage had a second cause: a setting was changed on the live server, a
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 51`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 A folder that Git watches is a **repository** ("repo"). A **commit** is a saved step, with a message that says why:
 
 ```bash

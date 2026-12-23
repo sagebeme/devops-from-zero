@@ -6,6 +6,8 @@ A page from Duka Letu doesn't fly to the customer in one piece. It's cut into sm
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 25`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **Layers.** Each layer does one job and trusts the one below:
 
 | Layer | Its job | You'd see |

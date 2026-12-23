@@ -6,6 +6,8 @@ Customers leave phone numbers in every shape: `0712345678`, `+254712345678`, and
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 9`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 | Write | Matches |
 |---|---|
 | `abc` | those letters |

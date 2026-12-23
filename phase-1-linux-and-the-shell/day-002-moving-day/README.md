@@ -6,6 +6,8 @@ Whoever set up Duka Letu's server dropped every file into one folder: photos, pr
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 2`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 mkdir photos                 # make a folder
 mkdir -p site/photos/big     # -p: make the folders in between too, and don't complain if they exist

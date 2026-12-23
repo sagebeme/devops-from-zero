@@ -6,6 +6,8 @@ Yesterday's script looks after one file on one server. The shop has four servers
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 52`, and go in with `./lab shell control-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 You work from one machine, the **control node**. The others need nothing but SSH and Python.
 
 **The inventory** lists your servers in groups:

@@ -6,6 +6,8 @@ Today Duka Letu gets a real website. Python's little server was fine for practic
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 32`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 Nginx's settings are made of **directives** that end in `;` and **blocks** in `{ }`. One website is one `server` block:
 
 ```nginx

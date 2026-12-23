@@ -6,6 +6,8 @@ In a restaurant you don't walk into the kitchen. A waiter takes your order, pass
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 35`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```nginx
 upstream shop {
     server 127.0.0.1:8000;

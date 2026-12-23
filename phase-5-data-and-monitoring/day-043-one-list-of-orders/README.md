@@ -6,6 +6,8 @@ On Day 42 each web server kept its own orders, so the owner saw a different numb
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 43`, and go in with `./lab shell db-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 You talk to MySQL in **SQL**. You need only a little of it to run a database:
 
 ```sql

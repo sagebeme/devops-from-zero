@@ -6,6 +6,8 @@ Duka Letu is hiring. Wanjiru will manage the website, and she needs an account, 
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 5`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 The user **root** can do anything on a Linux machine. Nobody works as root all day, because one typo then has no limits. Instead you work as yourself and put **`sudo`** in front of the single command that needs root's power. It also writes down who ran what.
 
 ```bash

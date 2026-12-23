@@ -6,6 +6,8 @@ Wanjiru updates the website on `web-01`, and the changes have to reach `web-02`.
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 28`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 scp notes.txt web-02:/tmp/                      # copy one file there
 rsync -av site/ web-02:/srv/duka/site/          # copy only what changed

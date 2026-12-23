@@ -6,6 +6,8 @@ The question every company should be able to answer: *all our servers are gone. 
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 58`, and go in with `./lab shell control-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 What you have already:
 
 ```

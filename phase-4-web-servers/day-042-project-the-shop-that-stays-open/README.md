@@ -13,6 +13,8 @@ flowchart LR
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 42`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 Phases 2, 3 and 4, all together:
 
 | File | From |

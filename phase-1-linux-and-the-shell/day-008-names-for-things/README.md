@@ -6,6 +6,8 @@ You typed the same long folder name eleven times yesterday. And the helper scrip
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 8`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 shop="Duka Letu"            # make one. NO spaces around =
 echo "$shop"                # use it: $ in front

@@ -6,6 +6,8 @@ Everything from this phase, joined up. Wanjiru writes code, says `git push`, and
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 64`, and go in with `./lab shell dev-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 - **A bare repo** is a Git repo without working files, a place to push to. That's what GitHub has for you. `git init --bare --initial-branch=main /srv/git/shop.git` makes your own, on your own server.
 - **A hook** is a script that Git runs when something happens. **`hooks/post-receive`** in a bare repo runs after a push. For each branch pushed, it gets a line `OLD NEW REF` on its input (`REF` is `refs/heads/main`). What it prints appears on the screen of whoever pushed, after `remote:`.
 - **Folders for versions.** Each version gets its own folder, and a link says which is live:

@@ -6,6 +6,8 @@ Duka Letu now has a second server, and the two need to talk. "It's running, but 
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 23`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 ip -br addr                    # this machine's addresses, in brief
 ip route                       # where it sends things. "default" is the way out

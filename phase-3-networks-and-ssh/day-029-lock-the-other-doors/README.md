@@ -6,6 +6,8 @@ Day 23 showed you every open door on a server. Some must stay open, but only to 
 
 ## What you'll use
 
+**Where:** in the practice servers, not on your laptop. Make them first with `./lab start 29`, and go in with `./lab shell web-01`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 ```bash
 sudo ufw allow 22/tcp                      # let SSH in. ALWAYS FIRST
 sudo ufw default deny incoming             # refuse everything not on the list

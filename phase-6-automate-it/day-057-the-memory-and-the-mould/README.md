@@ -8,6 +8,8 @@ Today you describe real servers at a real cloud company, and you don't pay for t
 
 ## What you'll use
 
+**Where:** in the practice server, not on your laptop. Make it first with `./lab start 57`, and go in with `./lab shell`. Not every command below works straight away: some names are only examples, and some things exist only after the Steps.
+
 **The state** is OpenTofu's memory: "the thing I call `web` is server number 4711". Three rules:
 
 - **It contains secrets in plain text**, such as yesterday's token. Never in Git.
