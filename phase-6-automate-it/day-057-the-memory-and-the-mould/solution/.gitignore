@@ -1,0 +1,4 @@
+# What Git must never see.
+.terraform/
+*.tfstate
+*.tfstate.*
