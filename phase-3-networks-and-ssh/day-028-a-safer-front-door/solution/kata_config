@@ -1,0 +1,5 @@
+# Kata: Through the Gate. "stock" is the server web-02, user amina, reached through web-01.
+Host stock
+    HostName web-02
+    User amina
+    ProxyJump web-01
