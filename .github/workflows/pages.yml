@@ -1,4 +1,4 @@
-# Publishes the website: site/ at the top, and beside it the lessons and pages it shows.
+# Publishes the website: site/ at the top, and beside it the lessons and pages it shows, and the whole course to download.
 name: Pages
 
 on:
@@ -31,6 +31,7 @@ jobs:
           cp -r site/. _site/
           git ls-files '*.md' LICENSE 'phase-*' ':!site' | xargs -d '\n' cp --parents -t _site
           touch _site/.nojekyll
+          git archive --format=tar.gz --prefix=devops-from-zero/ -o _site/devops-from-zero.tar.gz HEAD
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

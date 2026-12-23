@@ -71,7 +71,16 @@ sudo usermod -aG docker "$USER"
 
 Log out and in again. **Know what that does:** whoever is in the group `docker` can do anything on this computer. On your own laptop that's fine.
 
-**3. The course.** Get this folder, either with `git clone` or as a ZIP file, and go into it. Then:
+**3. The course.** This fetches it (less than 1 MB), unpacks it into a new folder `devops-from-zero`, and goes in:
+
+```bash
+curl -fL https://sagebeme.github.io/devops-from-zero/devops-from-zero.tar.gz | tar xz
+cd devops-from-zero
+```
+
+Do it only once: unpacking it again in the same place puts empty files over your answers. For a newer version, use another folder.
+
+Then:
 
 ```bash
 python3 -m venv .venv
