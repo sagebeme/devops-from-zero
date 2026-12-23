@@ -45,7 +45,7 @@ ls /srv/duka/site /etc/nginx
 
 1. `duka.conf`: a site on port 80 that serves `/srv/duka/site`, for the name `duka.test`. A page that isn't there must answer 404.
 2. `install.sh`: put `/work/duka.conf` in `sites-available`, turn it on, check with `nginx -t`, make sure Nginx runs now and at every start-up, and reload it. Running it twice mustn't fail. If the check fails, stop before touching the running Nginx.
-3. Look at it: `curl -i -H 'Host: duka.test' http://localhost/`. From your laptop, open the address that `./lab status` shows.
+3. Look at it: `curl -i -H 'Host: duka.test' http://localhost/`. From your laptop, open the address that `./lab status` shows. (On Windows or a Mac, [use `curl` instead](../../README.md#how-a-day-works).)
 4. Break it: remove a `;`, run `sudo nginx -t`, and read the message. It gives you the file and the line. (The line it names is often the one *after* the mistake.)
 5. `./lab test 32`
 

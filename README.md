@@ -53,32 +53,92 @@ Lessons use these labels:
 
 ## Setting up
 
-You need a computer with **Linux**, 8 GB of memory, about 10 GB of free disk space, and an internet connection for the first start of each phase. The course is tested on Ubuntu, on an ordinary Intel/AMD laptop.
+You need a computer with 8 GB of memory, about 10 GB of free disk space (25 GB on Windows or a Mac), and an internet connection for the first start of each phase.
 
-**On Windows:** install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) with Ubuntu, and do everything inside it. **On a Mac:** Docker Desktop should do. We haven't tested either.
+The course runs on Linux. If you have Windows or a Mac, you first make a small Ubuntu Linux inside your computer, and work in there. **Start with your own system, and skip the others:**
 
-**Before you start: what this changes on your computer.** This part is on your real laptop, not in a practice server. It:
+- [If you use Windows](#if-you-use-windows)
+- [If you use a Mac](#if-you-use-a-mac)
+- [If you use Ubuntu](#if-you-use-ubuntu), or Linux Mint
+- [If you use Debian](#if-you-use-debian)
+- [If you use Arch](#if-you-use-arch), or Manjaro or EndeavourOS
+- [If you use another Linux](#if-you-use-another-linux)
 
-- installs a few programs (`git`, `python3-venv`, `curl` and Docker), and adds Docker's address to the places Ubuntu gets programs from
+**What we've tested:** all seventy days on Ubuntu, and the installation on Ubuntu, Debian and Arch. The Windows and Mac steps come from Microsoft's and Canonical's own instructions. We haven't tried them ourselves.
+
+**Before you start: what this changes on your computer.** This part is on your real computer, not in a practice server. It:
+
+- installs a few programs: Git, Python, `curl` and Docker, and on Windows or a Mac a small Ubuntu to hold them
+- on Ubuntu and Debian: adds Docker's address to the places your system gets programs from
 - lets your user run Docker without a password, which is as powerful as being the administrator
 - makes one folder, `devops-from-zero`, and lets Docker use up to about 10 GB of disk
 
 It doesn't change or delete your own files. Is it a work computer? Ask first. [Undoing it](#undoing-it) is further down.
 
-**1. The tools.** Open a terminal (on Ubuntu: `Ctrl`+`Alt`+`T`) and type these. The first refreshes Ubuntu's list of programs, and the second installs three small ones. `sudo` means "do this as the administrator": it asks for your password, and shows nothing while you type it. That's normal.
+In the commands, `sudo` means "do this as the administrator". It asks for your password, and shows nothing while you type it. That's normal.
+
+### If you use Windows
+
+You need Windows 11, or Windows 10 version 2004 or later. **WSL** is Microsoft's own way to run Linux inside Windows.
+
+1. Save your work: you'll restart soon. Click Start, type `PowerShell`, right-click it and choose **Run as administrator**. Type this, and restart the computer when it's done:
+
+   ```powershell
+   wsl --install
+   ```
+
+2. Open **Ubuntu** from the Start menu. The first time, it asks you to think of a user name and a password. They're only for Ubuntu, and they're the ones `sudo` wants.
+3. In that Ubuntu window, go to your Linux home folder. Everything works better there than in Windows' own folders:
+
+   ```bash
+   cd ~
+   ```
+
+4. Stay in that window, and do [If you use Ubuntu](#if-you-use-ubuntu).
+
+**From now on, "your laptop" in the lessons means this Ubuntu window**, and every command goes there, not in PowerShell. To open the folder you're in with Windows' own editors, type `explorer.exe .` (with the dot).
+
+Do you have Docker Desktop already? Then don't install Docker again: switch on Ubuntu in its settings, under Resources, WSL integration, and install only the tools.
+
+### If you use a Mac
+
+You need macOS 14 or later. **Multipass** is a free program from the makers of Ubuntu that runs an Ubuntu inside your Mac. Docker Desktop alone isn't enough: some lessons need a real Linux around Docker.
+
+1. Download Multipass from [its own page](https://canonical.com/multipass/install), and install it like any other program.
+2. Open **Terminal** (`Cmd`+`Space`, then type `Terminal`). This makes an Ubuntu called `devops`, which may use 4 GB of memory and 25 GB of disk. It takes a few minutes. Does your Mac have 16 GB of memory or more? Then write `8G` instead of `4G`.
+
+   ```bash
+   multipass launch --name devops --cpus 2 --memory 4G --disk 25G
+   ```
+
+3. Go in. The start of the line changes to `ubuntu@devops`:
+
+   ```bash
+   multipass shell devops
+   ```
+
+4. Stay in there, and do [If you use Ubuntu](#if-you-use-ubuntu).
+
+**From now on, "your laptop" in the lessons means this Ubuntu**, and every command goes there. Type `multipass shell devops` whenever you open a new Terminal. To write your answers, use an editor inside Ubuntu, such as `nano FILE`.
+
+### If you use Ubuntu
+
+This is for 22.04 and later, and for Linux Mint 21 and later. Open a terminal (`Ctrl`+`Alt`+`T`), unless you're in one already.
+
+**The tools.** The first line refreshes the list of programs, and the second installs three small ones:
 
 ```bash
 sudo apt update
 sudo apt install git python3-venv curl
 ```
 
-**2. Docker**, the program that runs the practice servers. Maybe you have it already:
+**Docker** runs the practice servers. Maybe you have it already:
 
 ```bash
 docker --version
 ```
 
-If that prints a version, go on to "Use Docker without `sudo`". If it says `command not found`, install it. These are [Docker's own steps for Ubuntu](https://docs.docker.com/engine/install/ubuntu/) 22.04 and later. For another Linux, choose yours [on Docker's page](https://docs.docker.com/engine/install/).
+If that prints a version, go on to [Everyone: use Docker without sudo](#everyone-use-docker-without-sudo). If it says `command not found`, install it with [Docker's own steps](https://docs.docker.com/engine/install/ubuntu/):
 
 **Fetch Docker's key.** Ubuntu uses it to check that what you install really comes from Docker:
 
@@ -110,7 +170,86 @@ sudo apt update
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-**Use Docker without `sudo`.** This puts you in the group of people who may:
+Go on to [Everyone: use Docker without sudo](#everyone-use-docker-without-sudo).
+
+### If you use Debian
+
+This is for Debian 12 and 13. Open a terminal.
+
+**The tools.** The first line refreshes the list of programs, and the second installs three small ones. Does it say `sudo: command not found`, or that you're `not in the sudoers file`? [Fix that first](#if-something-doesnt-work).
+
+```bash
+sudo apt update
+sudo apt install git python3-venv curl
+```
+
+**Docker** runs the practice servers. Maybe you have it already:
+
+```bash
+docker --version
+```
+
+If that prints a version, go on to [Everyone: use Docker without sudo](#everyone-use-docker-without-sudo). If it says `command not found`, install it with [Docker's own steps](https://docs.docker.com/engine/install/debian/):
+
+**Fetch Docker's key.** Debian uses it to check that what you install really comes from Docker:
+
+```bash
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
+
+**Tell Debian where Docker's programs are.** This is one long command: copy it whole, and press `Enter` at the end.
+
+```bash
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+```
+
+**Install it.** Answer `Y` when it asks:
+
+```bash
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+Go on to [Everyone: use Docker without sudo](#everyone-use-docker-without-sudo).
+
+### If you use Arch
+
+Arch has everything in its own shop. **This also updates the rest of your system**, because Arch doesn't support installing new programs on an old system. Answer `Y` when it asks:
+
+```bash
+sudo pacman -Syu --needed git python curl docker docker-buildx docker-compose
+```
+
+Arch doesn't start a program just because you installed it. This starts Docker now, and each time the computer starts:
+
+```bash
+sudo systemctl enable --now docker.service
+```
+
+Does that fail? If the update brought a new Linux kernel, restart the computer and try again. Then go on to [Everyone: use Docker without sudo](#everyone-use-docker-without-sudo).
+
+### If you use another Linux
+
+Install Git, Python 3.10 or later (with `venv`), and `curl` with your system's own installer. Then choose your Linux on [Docker's page](https://docs.docker.com/engine/install/), and follow it. Fedora, for example, is there. Afterwards, start Docker:
+
+```bash
+sudo systemctl enable --now docker
+```
+
+### Everyone: use Docker without sudo
+
+This puts you in the group of people who may:
 
 ```bash
 sudo usermod -aG docker "$USER"
@@ -118,7 +257,13 @@ sudo usermod -aG docker "$USER"
 
 **Know what that does:** whoever is in the group `docker` can do anything on this computer. On your own laptop that's fine.
 
-**Log out of your computer and in again**, or it won't know about the group yet. Then see if it works:
+**Now log out and in again**, or it won't know about the group yet:
+
+- **Linux:** log out of your computer, and in again.
+- **Windows:** close the Ubuntu window, type `wsl --shutdown` in PowerShell, and open Ubuntu again.
+- **Mac:** type `exit`, and then `multipass shell devops`.
+
+See if it works:
 
 ```bash
 docker run --rm hello-world
@@ -126,7 +271,9 @@ docker run --rm hello-world
 
 `Hello from Docker!` means you're ready.
 
-**3. The course.** This fetches it (less than 1 MB), unpacks it into a new folder `devops-from-zero`, and goes in:
+### Everyone: get the course
+
+This fetches it (less than 1 MB), unpacks it into a new folder `devops-from-zero`, and goes in:
 
 ```bash
 curl -fL https://sagebeme.github.io/devops-from-zero/devops-from-zero.tar.gz | tar xz
@@ -145,14 +292,14 @@ pip install -r requirements.txt
 
 The first line makes a private place for the course's Python packages, and the second switches it on. **Type the second line again in every new terminal**, or `./lab test` won't find its tools.
 
-**4. Try it:**
+### Everyone: try it
 
 ```bash
 ./lab start 1
 ./lab shell
 ```
 
-**What that does:** `./lab start 1` makes a practice server, a small, separate Linux computer inside your laptop, and puts Day 1's files in it. `./lab shell` takes you in. The first start takes a few minutes. When the line in front of your cursor changes to `amina@web-01`, you're inside your first server. Type `exit` to come back. Now open [Day 1](phase-1-linux-and-the-shell/day-001-your-first-server/README.md).
+**What that does:** `./lab start 1` makes a practice server, a small, separate Linux computer, and puts Day 1's files in it. `./lab shell` takes you in. The first start takes a few minutes. When the line in front of your cursor changes to `amina@web-01`, you're inside your first server. Type `exit` to come back. Now open [Day 1](phase-1-linux-and-the-shell/day-001-your-first-server/README.md).
 
 ## How a day works
 
@@ -171,16 +318,19 @@ phase-4-web-servers/day-032-open-for-business/
 5. Do the **kata**, a small puzzle to finish with.
 6. `./lab stop`.
 
+**On Windows or a Mac:** your browser can't open a practice server's own address, the one `./lab status` shows. Use `curl` in your Ubuntu window for those. An address that starts with `http://localhost` does open in a browser on Windows. On a Mac, use `curl` there too, in a second Terminal with `multipass shell devops`. The tests don't need a browser.
+
 Something's broken beyond repair? `./lab reset` gives you new servers. Your files in `starter/` stay.
 
 Look into `solution/` after you've tried. Read it, close it, and write your own version from memory. That works far better than copying.
 
 ## If something doesn't work
 
-- **`Docker isn't installed`**: step 2 of "Setting up".
-- **`permission denied ... docker.sock`**: you're not in the group `docker` yet. Did you log out and in again? `groups` shows the groups you're in.
-- **`Cannot connect to the Docker daemon`**: Docker is installed but not running. `sudo systemctl start docker`
-- **`conflicts`, while installing Docker**: an older Docker is in the way. Docker's page says [how to remove it](https://docs.docker.com/engine/install/ubuntu/#uninstall-old-versions).
+- **`Docker isn't installed`**: go back to your own system in [Setting up](#setting-up).
+- **`sudo: command not found`, or `not in the sudoers file`** (often on Debian): your user isn't an administrator yet. Type `su -` and the password of `root`, then `apt install sudo` and `usermod -aG sudo YOUR_NAME`. Log out and in again.
+- **`permission denied ... docker.sock`**: you're not in the group `docker` yet. Did you [log out and in again](#everyone-use-docker-without-sudo)? `groups` shows the groups you're in.
+- **`Cannot connect to the Docker daemon`**: Docker is installed but not running. `sudo systemctl start docker`. With Docker Desktop: open it first.
+- **`conflicts`, while installing Docker**: an older Docker is in the way. Docker's page says how to remove it, on [Ubuntu](https://docs.docker.com/engine/install/ubuntu/#uninstall-old-versions) and on [Debian](https://docs.docker.com/engine/install/debian/#uninstall-old-versions).
 - **`No module named pytest`**: `. .venv/bin/activate`
 - **Is it me, or my laptop?** `./lab test 32 --solution` checks our answer. If that fails too, it's not you.
 - **The disk is full**: `docker system df` shows what Docker uses.
@@ -202,7 +352,13 @@ To take back the right to use Docker without `sudo` (log out and in afterwards):
 sudo gpasswd -d "$USER" docker
 ```
 
-To remove Docker itself, follow [Docker's page](https://docs.docker.com/engine/install/ubuntu/#uninstall-docker-engine). **Careful:** that page also shows how to delete everything Docker keeps, for every project on this computer. And the course's folder is an ordinary folder: delete it when you no longer want your answers.
+To remove Docker itself:
+
+- **Ubuntu or Debian:** follow Docker's page for [Ubuntu](https://docs.docker.com/engine/install/ubuntu/#uninstall-docker-engine) or [Debian](https://docs.docker.com/engine/install/debian/#uninstall-docker-engine). **Careful:** it also shows how to delete everything Docker keeps, for every project on this computer.
+- **Arch:** `sudo pacman -Rns docker docker-buildx docker-compose`
+- **Windows or a Mac:** you can remove the whole Ubuntu. **Careful: everything in it goes too, also your answers.** Copy those out first. On Windows, in PowerShell: `wsl --unregister Ubuntu`. If you used that Ubuntu before this course, don't. On a Mac: `multipass delete --purge devops`
+
+The course's folder is an ordinary folder: delete it when you no longer want your answers.
 
 ## The website
 

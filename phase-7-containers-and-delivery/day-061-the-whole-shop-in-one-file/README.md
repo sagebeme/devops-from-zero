@@ -58,7 +58,7 @@ The shop's image is yesterday's (`shop/`). `door.conf` (Nginx), `schema.sql` and
    - `shop`: built from `./shop`, with the settings for MySQL, after `db` is healthy
    - `door`: `nginx:1.30-alpine` with `door.conf`, after `shop` is healthy, on `127.0.0.1:${PORT:-8080}`
    - all three `restart: unless-stopped`
-4. `docker compose up -d --build --wait`, then open <http://localhost:8080>.
+4. `docker compose up -d --build --wait`, then open <http://localhost:8080>. (On a Mac, [use `curl` instead](../../README.md#how-a-day-works).)
 5. `docker compose down`, up again. Are the orders still there?
 6. `./lab test 61`
 

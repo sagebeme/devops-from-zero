@@ -72,7 +72,7 @@ Prometheus, Alertmanager and Grafana are installed as services and read `/etc/pr
 4. `dashboard.json`: it's there, with the questions missing. Fill in the `expr` of the panels "Requests per second", "Errors, percent", "Average time, ms" and "Disk free, percent". (Yesterday's work!)
 5. `install.sh` is given. Run it, then `./lab test 47`.
 
-To see Grafana, find `mon-01`'s address with `./lab status` and open `http://ADDRESS:3000`. The user and password in this lab are `admin` and `admin`. On a real server, change them first.
+To see Grafana, find `mon-01`'s address with `./lab status` and open `http://ADDRESS:3000`. (That needs a browser on Linux: on Windows or a Mac [it can't reach the server](../../README.md#how-a-day-works). The tests don't need it.) The user and password in this lab are `admin` and `admin`. On a real server, change them first.
 
 ## The kata: Sort the Alarms
 

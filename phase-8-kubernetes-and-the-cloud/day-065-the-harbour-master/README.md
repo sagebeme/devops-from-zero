@@ -60,7 +60,7 @@ The shop's image is in the cluster already, as `duka-kube:1.0`, `1.1` and `1.2`.
 
 1. `shop.yaml`: a Deployment `shop`, two pods, label `app: shop`, image `duka-kube:1.0`, `containerPort: 8000`. Requests: 100m processor (a tenth of one) and 64Mi memory. Limit: 192Mi memory. In the container's `securityContext`: `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, and all `capabilities` dropped.
 2. Apply it. Delete a pod with `kubectl delete pod NAME` while `kubectl get pods -w` runs in another terminal. What happens?
-3. `kubectl port-forward deployment/shop 8000`, and open <http://localhost:8000>.
+3. `kubectl port-forward deployment/shop 8000`, and open <http://localhost:8000>. (On a Mac, [use `curl` instead](../../README.md#how-a-day-works).)
 4. `count.sh NUMBER`: change the number of pods with `kubectl scale`, and wait until all are ready (`kubectl rollout status`, at most 60 seconds).
 5. `./lab test 65`. (It makes a second cluster for the tests, and removes it at the end. If memory is tight: `./kube stop` first.)
 
