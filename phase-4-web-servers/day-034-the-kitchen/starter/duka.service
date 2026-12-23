@@ -1,0 +1,2 @@
+# Runs the shop with Gunicorn on 127.0.0.1:8000 as the user duka. The README lists what it needs.
+# Write your answer below this line.
