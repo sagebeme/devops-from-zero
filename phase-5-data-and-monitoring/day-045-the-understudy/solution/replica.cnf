@@ -1,0 +1,7 @@
+# db-02: the replica. A different server_id, GTIDs on, reachable, and nobody may change its data.
+[mysqld]
+bind-address = 0.0.0.0
+server_id = 2
+gtid_mode = ON
+enforce_gtid_consistency = ON
+super_read_only = ON

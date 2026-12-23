@@ -1,0 +1,2 @@
+# db-02: the replica. A different server_id, GTIDs on, reachable, and nobody may change its data.
+# Write your answer below this line.

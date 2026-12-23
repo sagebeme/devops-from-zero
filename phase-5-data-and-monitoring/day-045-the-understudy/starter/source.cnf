@@ -1,0 +1,2 @@
+# db-01: the source. Its own server_id, GTIDs on, and reachable from the network.
+# Write your answer below this line.

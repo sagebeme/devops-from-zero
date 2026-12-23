@@ -1,0 +1,6 @@
+# db-01: the source. Its own server_id, GTIDs on, and reachable from the network.
+[mysqld]
+bind-address = 0.0.0.0
+server_id = 1
+gtid_mode = ON
+enforce_gtid_consistency = ON
