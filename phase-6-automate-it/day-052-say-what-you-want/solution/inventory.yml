@@ -1,0 +1,5 @@
+# The group web: web-01 and web-02.
+web:
+  hosts:
+    web-01:
+    web-02:

@@ -1,0 +1,33 @@
+# The web servers: Nginx, its site, and the page.
+- name: The web servers
+  hosts: web
+  become: true
+  tasks:
+    - name: Nginx is installed
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: The site's settings are in place
+      ansible.builtin.copy:
+        src: duka.conf
+        dest: /etc/nginx/sites-available/duka
+        mode: "0644"
+
+    - name: The site is switched on
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/duka
+        dest: /etc/nginx/sites-enabled/duka
+        state: link
+
+    - name: The page is in place
+      ansible.builtin.copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Nginx is running, and starts by itself
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

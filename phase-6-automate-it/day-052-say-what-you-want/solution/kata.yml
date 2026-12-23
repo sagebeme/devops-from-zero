@@ -1,0 +1,33 @@
+# Kata: Staff Changes. wanjiru comes, barasa goes.
+- name: Staff changes
+  hosts: web
+  become: true
+  tasks:
+    - name: Wanjiru has a user, and may use sudo
+      ansible.builtin.user:
+        name: wanjiru
+        shell: /bin/bash
+        groups: sudo
+        append: true
+
+    - name: Wanjiru has a folder for keys
+      ansible.builtin.file:
+        path: /home/wanjiru/.ssh
+        state: directory
+        owner: wanjiru
+        group: wanjiru
+        mode: "0700"
+
+    - name: Wanjiru's key opens the door
+      ansible.builtin.copy:
+        src: wanjiru.pub
+        dest: /home/wanjiru/.ssh/authorized_keys
+        owner: wanjiru
+        group: wanjiru
+        mode: "0600"
+
+    - name: Barasa has left
+      ansible.builtin.user:
+        name: barasa
+        state: absent
+        remove: true
