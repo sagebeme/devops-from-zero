@@ -1,0 +1,9 @@
+name,kind,cpu,attached,age,kes
+web-01,server,35,,200,900
+old-test,server,1,,400,6900
+disk-web-01,disk,,web-01,200,440
+disk-old-demo,disk,,,390,1100
+address-1,address,,web-01,200,470
+address-2,address,,,390,470
+backup-monday,backup,,,3,90
+backup-2025,backup,,,360,1200
