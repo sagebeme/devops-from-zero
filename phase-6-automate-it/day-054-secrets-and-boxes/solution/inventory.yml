@@ -1,0 +1,4 @@
+web:
+  hosts:
+    web-01:
+    web-02:

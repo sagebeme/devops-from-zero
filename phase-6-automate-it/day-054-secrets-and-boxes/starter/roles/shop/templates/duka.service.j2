@@ -1,0 +1,13 @@
+# Written by Ansible.
+[Unit]
+Description=Duka Letu's shop
+After=network-online.target
+
+[Service]
+User=duka
+EnvironmentFile=/etc/duka/duka.env
+ExecStart=/usr/bin/gunicorn --chdir /srv/duka/app --bind 0.0.0.0:{{ shop_port }} --threads 4 --no-control-socket duka:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

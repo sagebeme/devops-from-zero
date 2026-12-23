@@ -1,0 +1,6 @@
+# The web servers run the role shop.
+- name: The web servers
+  hosts: web
+  become: true
+  roles:
+    - shop
