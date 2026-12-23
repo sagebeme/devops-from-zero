@@ -1,0 +1,8 @@
+item,unit,kes
+small-server,hour,1.20
+large-server,hour,9.50
+load-balancer,hour,3.10
+address,hour,0.65
+disk-gb,month,11
+backup-gb,month,3.5
+traffic-out-gb,gb,12

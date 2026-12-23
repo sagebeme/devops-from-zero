@@ -1,0 +1,8 @@
+# me or them?
+the disk under your server breaks=them
+Ubuntu needs a security update on your rented server=me
+port 3306 is open to the world=me
+the building loses power=them
+the database service "looked after for you" needs an update=them
+a colleague who left can still log in=me
+nobody ever tried to restore the backup=me

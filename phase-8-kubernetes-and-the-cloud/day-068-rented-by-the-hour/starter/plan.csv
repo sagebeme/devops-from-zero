@@ -1,0 +1,9 @@
+thing,item,amount,hours
+web servers,small-server,2,730
+database,large-server,1,730
+test server (nobody uses it at night),large-server,1,730
+load balancer,load-balancer,1,730
+addresses,address,5,730
+disks,disk-gb,160,
+backups,backup-gb,900,
+visitors,traffic-out-gb,300,
