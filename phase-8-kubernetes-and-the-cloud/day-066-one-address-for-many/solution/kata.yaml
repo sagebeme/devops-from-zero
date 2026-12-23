@@ -1,0 +1,30 @@
+# Kata: What Must Stay. The claim notebook, and the pod writer that writes in it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: notebook
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: writer
+spec:
+  securityContext:
+    fsGroup: 10001
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: writer
+      image: duka-kube:1.0
+      command: [sh, -c, "date >> /notes/book; cat /notes/book; sleep 3600"]
+      volumeMounts:
+        - name: notes
+          mountPath: /notes
+  volumes:
+    - name: notes
+      persistentVolumeClaim:
+        claimName: notebook

@@ -1,0 +1,7 @@
+# The shop's settings.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shop
+data:
+  SHOP_NAME: Duka Letu Mombasa

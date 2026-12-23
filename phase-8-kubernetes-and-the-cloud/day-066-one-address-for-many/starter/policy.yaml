@@ -1,0 +1,2 @@
+# Only pods with role=door may reach the shop, and only on port 8000.
+# Write your answer below this line.
