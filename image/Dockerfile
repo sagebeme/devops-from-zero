@@ -24,6 +24,7 @@ RUN systemctl disable nginx haproxy cron prometheus-node-exporter certbot.timer 
     rm -f /etc/nginx/sites-enabled/default /etc/ssh/ssh_host_*; \
     systemctl disable ssh.socket >/dev/null 2>&1; systemctl enable ssh >/dev/null 2>&1; true
 COPY ssh-host-keys.service /etc/systemd/system/
+COPY haproxy-in-a-container.conf /etc/systemd/system/haproxy.service.d/
 RUN systemctl enable ssh-host-keys >/dev/null 2>&1
 # Amina looks after the servers. She can use sudo without a password, because this is only a practice server.
 RUN deluser --quiet ubuntu 2>/dev/null; \
