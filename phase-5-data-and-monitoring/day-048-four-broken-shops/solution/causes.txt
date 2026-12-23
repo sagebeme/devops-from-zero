@@ -1,0 +1,4 @@
+kisumu=port
+nakuru=permission
+eldoret=firewall
+thika=address

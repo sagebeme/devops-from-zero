@@ -1,0 +1,4 @@
+kisumu=
+nakuru=
+eldoret=
+thika=
