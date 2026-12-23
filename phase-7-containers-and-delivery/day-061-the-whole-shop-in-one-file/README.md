@@ -6,7 +6,7 @@ A new colleague starts on Monday. To run the shop on her laptop she needs a data
 
 ## What you'll use
 
-**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself. This is your real Docker, so only stop or remove containers, images and volumes that you made for the course.
 
 **Docker Compose** starts several containers that belong together, from one `compose.yaml`:
 

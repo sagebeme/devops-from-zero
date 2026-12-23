@@ -6,7 +6,7 @@
 
 ## What you'll use
 
-**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself. This is your real Docker, so only stop or remove containers, images and volumes that you made for the course.
 
 ```dockerfile
 FROM python:3.14-slim                   # start from this image

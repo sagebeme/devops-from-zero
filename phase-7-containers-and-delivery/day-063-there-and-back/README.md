@@ -6,7 +6,7 @@ It's Friday, 16:55. The new version is live and the shop shows nothing but error
 
 ## What you'll use
 
-**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself. This is your real Docker, so only stop or remove containers, images and volumes that you made for the course.
 
 - **A version is a box that never changes.** `duka:1.4.0` is built once, tested, and deployed as it is. Never build another one under the same number, and never deploy `latest`: nobody can say what's in it, or what was in it yesterday.
 - **Release and deploy are two things.** A *release* makes the box. A *deploy* puts it in service. Going back is just a deploy of an older box.

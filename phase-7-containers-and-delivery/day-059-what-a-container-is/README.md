@@ -6,7 +6,7 @@ Every practice server you've broken in 58 days was a container. Each started in 
 
 ## What you'll use
 
-**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself.
+**Where:** on your laptop, with Docker. There's no practice server today: you start the containers yourself. This is your real Docker, so only stop or remove containers, images and volumes that you made for the course.
 
 Linux can start a program and limit three things:
 

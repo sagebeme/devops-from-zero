@@ -8,7 +8,7 @@ Do you need it? For one shop on two servers: no. Day 58 is simpler and cheaper. 
 
 ## What you'll use
 
-**Where:** on your laptop, with the practice cluster running. `./kube start` makes it, and then each terminal needs `eval "$(./kube env)"` once.
+**Where:** on your laptop, with the practice cluster running. **Read the warning at the start of the Steps before you make it.** `./kube start` makes it, and then each terminal needs `eval "$(./kube env)"` once.
 
 - **A cluster** is a group of computers, called **nodes**, with Kubernetes on them. Yours has one node, which is a container on your laptop. The tool **kind** makes it.
 - **A pod** is the smallest thing Kubernetes runs: one container (sometimes a few) with an address. Pods come and go. Never get attached to one.
