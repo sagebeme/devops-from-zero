@@ -1,0 +1,2 @@
+# Let in SSH, and firewall_port from the hosts in firewall_from (from everyone if that list is empty). Refuse the rest.
+# Write your answer below this line.

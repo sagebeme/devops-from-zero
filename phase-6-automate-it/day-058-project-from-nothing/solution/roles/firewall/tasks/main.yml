@@ -1,0 +1,28 @@
+# Let in SSH, and firewall_port from the hosts in firewall_from (from everyone if that list is empty). Refuse the rest.
+- name: SSH stays open
+  ansible.builtin.command: ufw allow 22/tcp
+  register: firewall_ssh
+  changed_when: "'Skipping' not in firewall_ssh.stdout"
+
+- name: The port is open for everyone
+  ansible.builtin.command: "ufw allow {{ firewall_port }}/tcp"
+  register: firewall_everyone
+  changed_when: "'Skipping' not in firewall_everyone.stdout"
+  when: firewall_from | length == 0
+
+- name: The port is open for certain servers
+  ansible.builtin.command: >-
+    ufw allow from {{ hostvars[item].ansible_facts.default_ipv4.address }} to any port {{ firewall_port }} proto tcp
+  loop: "{{ firewall_from }}"
+  register: firewall_some
+  changed_when: "'Skipping' not in firewall_some.stdout"
+
+- name: Is the firewall on?
+  ansible.builtin.command: ufw status
+  register: firewall_status
+  changed_when: false
+
+- name: The firewall is on
+  ansible.builtin.command: ufw --force enable
+  when: "'Status: active' not in firewall_status.stdout"
+  changed_when: true

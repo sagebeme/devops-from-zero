@@ -1,0 +1,30 @@
+# The whole shop, from empty servers: first the data, then the shops, then the door.
+- name: Ask every server about itself
+  hosts: all
+  gather_facts: true
+
+- name: The database
+  hosts: db
+  become: true
+  roles:
+    - role: firewall
+      firewall_port: 3306
+      firewall_from: "{{ groups['web'] }}"
+    - role: database
+
+- name: The web servers
+  hosts: web
+  become: true
+  roles:
+    - role: firewall
+      firewall_port: 8000
+      firewall_from: "{{ groups['lb'] }}"
+    - role: shop
+
+- name: The door
+  hosts: lb
+  become: true
+  roles:
+    - role: firewall
+      firewall_port: 80
+    - role: door

@@ -1,0 +1,2 @@
+# The hosts that may reach firewall_port. An empty list means everyone.
+firewall_from: []

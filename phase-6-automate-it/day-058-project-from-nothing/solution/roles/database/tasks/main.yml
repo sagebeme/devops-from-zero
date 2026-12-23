@@ -1,0 +1,49 @@
+# MySQL: its settings, the shop's data from the backup (only if there's none yet), and a user for each web server.
+- name: The settings are in place
+  ansible.builtin.copy:
+    src: zz-duka.cnf
+    dest: /etc/mysql/mysql.conf.d/zz-duka.cnf
+    mode: "0644"
+  notify: Restart MySQL
+
+- name: MySQL is running, and starts by itself
+  ansible.builtin.service:
+    name: mysql
+    state: started
+    enabled: true
+
+- name: The backup is on the server
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/backup.sql"
+    dest: /root/backup.sql
+    mode: "0600"
+
+- name: Is the shop's database there?
+  ansible.builtin.command: mysql -N -e "SHOW DATABASES LIKE 'duka'"
+  register: database_there
+  changed_when: false
+
+- name: The shop's data comes from the backup
+  ansible.builtin.shell: mysql -e 'CREATE DATABASE duka' && mysql duka < /root/backup.sql
+  when: database_there.stdout | length == 0
+  changed_when: true
+
+- name: Which users are there?
+  ansible.builtin.command: mysql -N -e "SELECT host FROM mysql.user WHERE user = 'duka'"
+  register: database_users
+  changed_when: false
+
+- name: Each web server has its user
+  ansible.builtin.command:
+    cmd: mysql
+    stdin: |
+      CREATE USER '{{ shop_db_user }}'@'{{ database_host }}' IDENTIFIED BY '{{ shop_db_password }}';
+      GRANT SELECT ON duka.products TO '{{ shop_db_user }}'@'{{ database_host }}';
+      GRANT SELECT, INSERT ON duka.orders TO '{{ shop_db_user }}'@'{{ database_host }}';
+  vars:
+    shop_db_user: duka
+    database_host: "{{ hostvars[item].ansible_facts.default_ipv4.address }}"
+  loop: "{{ groups['web'] }}"
+  when: database_host not in database_users.stdout_lines
+  changed_when: true
+  no_log: true

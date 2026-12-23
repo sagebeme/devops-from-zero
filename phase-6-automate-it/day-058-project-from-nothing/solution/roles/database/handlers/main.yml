@@ -1,0 +1,5 @@
+# After a change of settings.
+- name: Restart MySQL
+  ansible.builtin.service:
+    name: mysql
+    state: restarted

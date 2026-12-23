@@ -1,0 +1,14 @@
+# The load balancer in front of the web servers.
+- name: HAProxy's settings are in place
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    mode: "0644"
+    validate: haproxy -c -f %s
+  notify: Restart HAProxy
+
+- name: HAProxy is running, and starts by itself
+  ansible.builtin.service:
+    name: haproxy
+    state: started
+    enabled: true
