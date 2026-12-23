@@ -35,4 +35,4 @@ When you choose another phase, its parts of the plan appear (200 ms). Nothing el
 
 ## Widths
 
-From 900 px the lesson has a margin column. Below that it's one column, and the plan scrolls sideways inside its frame rather than shrinking until nobody can read it.
+From 900 px the lesson has a margin column: what's on the page, your files, the commands and the button. It has to fit in 800 px of height, so five files or more start folded. Below that it's one column, and the plan scrolls sideways inside its frame rather than shrinking until nobody can read it.

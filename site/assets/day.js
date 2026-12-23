@@ -59,7 +59,8 @@
     margin.innerHTML = `
       <p class="big"><small>Day</small>${day.day}</p>
       <p><a href="index.html#phase-${phase.phase}">Phase ${phase.phase}: ${escape(phase.title)}</a></p>
-      <details${innerWidth >= 900 || day.files.length < 5 ? " open" : ""}><summary>Your files (${day.files.length})</summary>
+      <nav id="contents" aria-label="On this page"></nav>
+      <details${day.files.length < 5 ? " open" : ""}><summary>Your files (${day.files.length})</summary>
       <ul>${day.files.map((f) => `<li><label><input type="checkbox" value="${escape(f)}"${isTicked(day.day, f) ? " checked" : ""}>
         <code>${escape(f)}</code></label></li>`).join("")}</ul></details>
       <h2>Commands</h2><pre><code class="language-bash">${start}./lab test ${day.day}</code></pre>
@@ -82,7 +83,8 @@
     const link = (d, word) => (d ? `<a href="day.html?d=${d.day}">${word} Day ${d.day}: ${escape(d.title)}</a>` : "<span></span>");
     document.getElementById("next").innerHTML = link(days[day.day - 2], "Back to") + link(days[day.day], "On to");
   } else {
-    margin.innerHTML = `<h2>Pages</h2><ul class="guides">${guides.map((g) => `<li><a href="day.html?doc=${g.path}"${
+    margin.innerHTML = `<nav id="contents" aria-label="On this page"></nav>
+      <h2>Pages</h2><ul class="guides">${guides.map((g) => `<li><a href="day.html?doc=${g.path}"${
       g.path === pathOf(file) ? ' aria-current="page"' : ""}>${escape(g.title)}</a></li>`).join("")}</ul>`;
   }
 
@@ -95,8 +97,13 @@
   const title = sheet.querySelector("h1");
   if (day || doc !== "README.md") document.title = `${title.textContent} · DevOps from Zero`;
   if (day) title.textContent = day.title;   // the number is in the margin already
+  const headings = [...sheet.querySelectorAll("h2")];
   for (const heading of sheet.querySelectorAll("h2, h3")) {   // the same names GitHub gives them, so links to them work
     heading.id = heading.textContent.toLowerCase().replace(/[^\w\- ]/g, "").replaceAll(" ", "-");
+  }
+  if (headings.length > 1) {
+    document.getElementById("contents").innerHTML = `<details${innerWidth >= 900 ? " open" : ""}><summary>On this page</summary>
+      <ul class="guides">${headings.map((h) => `<li><a href="#${h.id}">${escape(h.textContent)}</a></li>`).join("")}</ul></details>`;
   }
   for (const a of sheet.querySelectorAll("a[href]")) {
     const to = new URL(a.getAttribute("href"), file);
