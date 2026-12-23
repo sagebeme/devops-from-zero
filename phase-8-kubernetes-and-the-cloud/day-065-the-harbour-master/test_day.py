@@ -1,6 +1,7 @@
 """Day 65: The Harbour Master. Starts a Kubernetes cluster on your computer (about 1 GB of memory), and removes it at the end."""
 
 import json
+import time
 
 import pytest
 
@@ -14,7 +15,10 @@ def shop(cluster):
 
 
 def pods(shop):
-    return shop.run("kubectl get pods -l app=shop --field-selector status.phase=Running -o name").lines
+    """The pods that are ready. One that's shutting down still says Running for a while: its deletionTimestamp gives it away."""
+    found = json.loads(shop.run("kubectl get pods -l app=shop -o json").check().out)["items"]
+    return [f"pod/{p['metadata']['name']}" for p in found if "deletionTimestamp" not in p["metadata"]
+            and any(c["type"] == "Ready" and c["status"] == "True" for c in p["status"].get("conditions", []))]
 
 
 def test_two_shops_that_answer(shop):
@@ -28,8 +32,10 @@ def test_two_shops_that_answer(shop):
 def test_it_heals(shop):
     old = pods(shop)
     shop.run(f"kubectl delete {old[0]} --wait=false").check()
-    assert shop.wait("[ $(kubectl get deployment shop -o jsonpath='{.status.readyReplicas}') = 2 ]", 60)
-    assert old[0] not in pods(shop)
+    end = time.monotonic() + 60
+    while len(pods(shop)) < 2 and time.monotonic() < end:
+        time.sleep(0.5)
+    assert len(pods(shop)) == 2 and old[0] not in pods(shop)
 
 
 def test_limits_and_rights(shop):
