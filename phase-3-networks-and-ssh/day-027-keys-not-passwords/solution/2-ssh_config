@@ -1,0 +1,10 @@
+# Two names: shop for web-01 and spare for web-02, both as amina with the key ~/.ssh/duka
+Host shop
+    HostName web-01
+
+Host spare
+    HostName web-02
+
+Host shop spare
+    User amina
+    IdentityFile ~/.ssh/duka
