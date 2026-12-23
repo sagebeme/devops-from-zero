@@ -1,0 +1,7 @@
+# Which layer? application, transport, internet or link
+HTTP=
+port 443=
+203.0.113.10=
+a loose network cable=
+TCP sends a lost piece again=
+DNS=

@@ -1,0 +1,7 @@
+# Which layer? application, transport, internet or link
+HTTP=application
+port 443=transport
+203.0.113.10=internet
+a loose network cable=link
+TCP sends a lost piece again=transport
+DNS=application
