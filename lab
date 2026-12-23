@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""The practice servers' remote control.
+
+    ./lab start 32          start Day 32's servers (stops the last day's first)
+    ./lab shell             open a terminal inside the server, as Amina
+    ./lab shell lb-01       the same, in a server you name
+    ./lab status            what's running, and each server's address
+    ./lab reset             throw the servers away and start the same day again, clean
+    ./lab stop              remove the servers
+    ./lab test 32           check your work in starter/
+    ./lab test 32 --solution    check the answers in solution/ instead
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import labkit  # noqa: E402
+
+PREFIX = "duka"
+
+
+def day_of_lab() -> int | None:
+    """Which day the running lab belongs to, or None if nothing is running."""
+    for server in labkit.running(PREFIX).values():
+        mounts = labkit.docker("inspect", "-f", '{{range .Mounts}}{{if eq .Destination "/day"}}{{.Source}}{{end}}{{end}}',
+                               server.container).out.strip()
+        return int(Path(mounts).name.split("-")[1])
+    return None
+
+
+def start(day: int) -> int:
+    folder = labkit.find_day(day)
+    labkit.stop(PREFIX)
+    servers = labkit.start(folder, folder / "starter", PREFIX)
+    print(f"Day {day} is ready.")
+    status()
+    print(f"Open a terminal in it:  ./lab shell {next(iter(servers))}")
+    return 0
+
+
+def status() -> int:
+    servers = labkit.running(PREFIX)
+    if not servers:
+        print("No practice servers are running. Start some with: ./lab start 1")
+    for server in servers.values():
+        print(f"  {server.name:12} {server.ip}")
+    return 0
+
+
+def shell(name: str | None) -> int:
+    servers = labkit.running(PREFIX)
+    if not servers:
+        raise labkit.LabError("No practice servers are running. Start some with: ./lab start 1")
+    server = servers.get(name) if name else next(iter(servers.values()))
+    if server is None:
+        raise labkit.LabError(f"There's no server called {name}. Running: {', '.join(servers)}")
+    return subprocess.run(["docker", "exec", "-it", "-u", "amina", "-w", "/home/amina", server.container, "bash", "-l"]).returncode
+
+
+def test(day: int, extra: list[str]) -> int:
+    env = dict(os.environ)
+    if "--solution" in extra:
+        extra.remove("--solution")
+        env["LAB_TARGET"] = "solution"
+    folder = labkit.find_day(day).relative_to(ROOT)
+    return subprocess.run([sys.executable, "-m", "pytest", str(folder), "--tb=short", "-q", *extra], cwd=ROOT, env=env).returncode
+
+
+def main(argv: list[str]) -> int:
+    match argv:
+        case ["start", day] if day.isdigit():
+            return start(int(day))
+        case ["shell"]:
+            return shell(None)
+        case ["shell", name]:
+            return shell(name)
+        case ["status"]:
+            return status()
+        case ["reset"]:
+            day = day_of_lab()
+            if day is None:
+                raise labkit.LabError("Nothing is running, so there's nothing to reset.")
+            return start(day)
+        case ["stop"]:
+            print(f"Removed {labkit.stop(PREFIX)} server(s).")
+            return 0
+        case ["test", day, *extra] if day.isdigit():
+            return test(int(day), extra)
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except labkit.LabError as error:
+        sys.exit(f"lab: {error}")

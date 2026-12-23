@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.tools/
+.DS_Store
+.vscode/
+.idea/
+# Keys and state files the lessons make
+*.pem
+*.key
+id_*
+*.tfstate
+*.tfstate.*
+.terraform/
+.vault-pass
+/scratch/
+/_site/
