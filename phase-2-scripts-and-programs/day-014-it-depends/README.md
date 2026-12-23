@@ -67,4 +67,4 @@ In `kata.sh`, the first argument is the distance in km and the second the order'
 ## Sources
 
 - [Bash manual: conditional constructs](https://www.gnu.org/software/bash/manual/bash.html#Conditional-Constructs)
-- [Monitoring plugins: exit codes](https://www.monitoring-plugins.org/doc/guidelines.html#AEN78)
+- [Monitoring plugins: exit codes](https://datatracker.ietf.org/doc/html/draft-kaestle-monitoring-plugins-interface-03)

@@ -60,4 +60,4 @@ In `kata.sh`, print the 3 user names tried most often in the log file (first arg
 
 - [tcpdump manual](https://www.tcpdump.org/manpages/tcpdump.1.html) and [pcap-filter](https://www.tcpdump.org/manpages/pcap-filter.7.html)
 - [RFC 7617: Basic authentication](https://www.rfc-editor.org/rfc/rfc7617.html)
-- [Kenya: Computer Misuse and Cybercrimes Act, 2018](https://new.kenyalaw.org/akn/ke/act/2018/5/eng@2022-12-31)
+- [Kenya: Computer Misuse and Cybercrimes Act, 2018](https://new.kenyalaw.org/akn/ke/act/2018/5/eng@2022-12-31). This is the text up to November 2025. The page links to the newest one

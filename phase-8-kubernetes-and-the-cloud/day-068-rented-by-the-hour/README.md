@@ -67,6 +67,6 @@ In `kata.sh`: the first argument is a file with a line `YYYY-MM-DD KES` for each
 
 ## Sources
 
-- [AWS: shared responsibility](https://aws.amazon.com/compliance/shared-responsibility-model/), [the free tier's plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html), [prices for public addresses](https://aws.amazon.com/vpc/pricing/), and [budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [AWS: shared responsibility](https://aws.amazon.com/compliance/shared-responsibility-model/), [the free tier's plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html), [prices for public addresses](https://aws.amazon.com/vpc/pricing/), [what a stopped server still costs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html), and [budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
 - [Google Cloud: free program](https://docs.cloud.google.com/free/docs/free-cloud-features), and [budgets don't stop spending](https://docs.cloud.google.com/billing/docs/how-to/budgets)
 - [Azure: free account](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account)
