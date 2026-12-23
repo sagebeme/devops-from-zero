@@ -1,0 +1,12 @@
+# The shop in service. deploy.sh sets SHOP_VERSION.
+services:
+  shop:
+    image: ${IMAGE:-duka}:${SHOP_VERSION:?deploy.sh sets this}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8000"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+volumes:
+  data:
