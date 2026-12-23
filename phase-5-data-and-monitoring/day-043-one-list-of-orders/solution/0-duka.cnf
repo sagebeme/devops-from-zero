@@ -1,0 +1,4 @@
+# Answer the network, and refuse connections without encryption.
+[mysqld]
+bind-address = 0.0.0.0
+require_secure_transport = ON
