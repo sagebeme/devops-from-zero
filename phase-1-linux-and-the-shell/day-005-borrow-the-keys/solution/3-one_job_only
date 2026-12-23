@@ -1,0 +1,2 @@
+# Let wanjiru run exactly "/usr/bin/systemctl reload nginx" as root, with no password.
+wanjiru ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx
