@@ -29,6 +29,8 @@ RUN systemctl enable ssh-host-keys >/dev/null 2>&1
 RUN deluser --quiet ubuntu 2>/dev/null; \
     useradd --create-home --shell /bin/bash --uid 1000 amina \
  && echo 'amina ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/amina && chmod 440 /etc/sudoers.d/amina
+# Let's Encrypt's own practice server, for Day 37.
+COPY --from=ghcr.io/letsencrypt/pebble:2.10.3 /app /usr/local/bin/pebble
 STOPSIGNAL SIGRTMIN+3
 CMD ["/sbin/init"]
 
