@@ -7,6 +7,7 @@
     fresh    the day's servers, new for every test, for tests that break things
     play     runs an Ansible playbook on the control server
     laptop   your own computer, for the days about Docker
+    cluster  the same, with kubectl and a Kubernetes cluster
 
 Everything is removed afterwards. If Docker isn't running the tests are skipped with a hint, unless
 LAB_REQUIRE=1 (tools/verify.py sets it), which makes that a failure so nothing passes by being skipped.
@@ -14,6 +15,7 @@ LAB_REQUIRE=1 (tools/verify.py sets it), which makes that a failure so nothing p
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
@@ -100,6 +102,7 @@ class Laptop:
     def __init__(self, folder: Path):
         self.name = f"dt-{uuid.uuid4().hex[:8]}"
         self.folder = folder
+        self.env: dict[str, str] = {}
         with socket.socket() as free:
             free.bind(("127.0.0.1", 0))
             self.port = free.getsockname()[1]
@@ -108,7 +111,7 @@ class Laptop:
         """Run a line of Bash in the folder."""
         try:
             p = subprocess.run(["bash", "-c", command], cwd=self.folder, input=stdin, capture_output=True, text=True,
-                               timeout=timeout, env={**os.environ, **env})
+                               timeout=timeout, env={**os.environ, **self.env, **env})
         except subprocess.TimeoutExpired:
             pytest.fail(f"took longer than {timeout:.0f} seconds: {command}")
         return labkit.Result(p.stdout, p.stderr, p.returncode)
@@ -138,6 +141,35 @@ def laptop(target):
         (pytest.fail if os.environ.get("LAB_REQUIRE") == "1" else pytest.skip)("Docker isn't running.")
     yield computer
     computer.clean()
+
+
+KUBE = {"KUBE_CLUSTER": "duka-test"}
+TOOLS = Path(__file__).parent / ".tools"
+
+
+@pytest.fixture(scope="module")
+def cluster(laptop, tmp_path_factory):
+    """Your computer, with kubectl pointed at an empty namespace of a test cluster. The cluster is started if it isn't running."""
+    TOOLS.mkdir(exist_ok=True)
+    with open(TOOLS / "lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        started = laptop.run(f"bash '{TOOLS.parent}/kube' start", timeout=900, **KUBE)
+        assert started.code == 0, started.out + started.err
+    config = tmp_path_factory.mktemp("kube") / "config"
+    config.write_text((TOOLS / "duka-test.kubeconfig").read_text())
+    config.chmod(0o600)
+    laptop.env = {"KUBECONFIG": str(config), "PATH": f"{TOOLS}:{os.environ['PATH']}"}
+    laptop.run(f"kubectl create namespace {laptop.name} && kubectl config set-context --current --namespace {laptop.name}").check()
+    yield laptop
+    laptop.run(f"kubectl delete namespace {laptop.name} --wait=false")
+    laptop.env = {}
+
+
+def pytest_sessionfinish(session):
+    """Delete the test cluster at the very end, if there is one."""
+    if not hasattr(session.config, "workerinput") and (TOOLS / "duka-test.kubeconfig").exists() and not os.environ.get("LAB_KEEP"):
+        subprocess.run(["bash", str(TOOLS.parent / "kube"), "stop"], env={**os.environ, **KUBE}, capture_output=True)
+        (TOOLS / "duka-test.kubeconfig").unlink(missing_ok=True)
 
 
 @pytest.hookimpl(hookwrapper=True)

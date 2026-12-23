@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# A Kubernetes cluster on this laptop, for Phase 8.
+#
+#   ./kube start        fetch kind and kubectl (once), start the cluster, and put the shop's images in it
+#   eval "$(./kube env)"    teach this terminal where kubectl and the cluster are
+#   ./kube stop         delete the cluster
+#
+# Everything it fetches goes in .tools/, checked against its published checksum. Your own ~/.kube isn't touched.
+# KUBE_CLUSTER is the cluster's name (default: duka).
+set -euo pipefail
+cd "$(dirname "$0")"
+
+KIND=v0.33.0
+KUBERNETES=v1.37.0
+NODE=kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+name=${KUBE_CLUSTER:-duka}
+tools=$PWD/.tools
+export KUBECONFIG=$tools/$name.kubeconfig PATH=$tools:$PATH
+
+# fetch FILE URL CHECKSUM: download one program to .tools/, unless it's there. Refuse it if the checksum is wrong.
+fetch() {
+  [ -x "$tools/$1" ] && return
+  echo "Fetching $1..."
+  curl -fsSL -o "$tools/$1.new" "$2"
+  echo "$3  $tools/$1.new" | sha256sum --check --quiet
+  chmod +x "$tools/$1.new"
+  mv "$tools/$1.new" "$tools/$1"
+}
+
+get_tools() {
+  mkdir -p "$tools"
+  local cpu
+  case $(uname -m) in
+    x86_64) cpu=amd64 ;;
+    aarch64) cpu=arm64 ;;
+    *) echo "This works on amd64 and arm64 computers." >&2; exit 1 ;;
+  esac
+  local kind=https://github.com/kubernetes-sigs/kind/releases/download/$KIND/kind-linux-$cpu
+  local kubectl=https://dl.k8s.io/release/$KUBERNETES/bin/linux/$cpu/kubectl
+  fetch kind "$kind" "$(curl -fsSL "$kind.sha256sum" | cut -d ' ' -f 1)"
+  fetch kubectl "$kubectl" "$(curl -fsSL "$kubectl.sha256")"
+}
+
+# Three versions of the shop: 1.0, 1.1, and 1.2, which can't reach its data.
+build_images() {
+  for version in 1.0 1.1; do docker build -q -t "duka-kube:$version" --build-arg VERSION="$version" shop; done
+  printf 'FROM duka-kube:1.1\nENV APP_VERSION=1.2 DUKA_DATA=/nowhere/duka.db\n' | docker build -q -t duka-kube:1.2 -
+}
+
+case ${1:-} in
+  start)
+    if [ ! -x "$tools/kind" ] || [ ! -x "$tools/kubectl" ]; then get_tools; fi
+    if ! kind get clusters 2> /dev/null | grep -qx "$name"; then
+      build_images
+      kind create cluster --name "$name" --image "$NODE" --wait 120s
+      kind load docker-image --name "$name" duka-kube:1.0 duka-kube:1.1 duka-kube:1.2
+    fi
+    # shellcheck disable=SC2016  # these are words for the reader, not for this shell
+    echo 'Ready. Now, in every terminal you use:  eval "$(./kube env)"'
+    ;;
+  env) echo "export PATH='$tools':\"\$PATH\" KUBECONFIG='$KUBECONFIG'" ;;
+  stop) if [ -x "$tools/kind" ]; then kind delete cluster --name "$name"; fi ;;
+  *) sed -n '2,10s/^# \{0,1\}//p' "$0"; exit 1 ;;
+esac
