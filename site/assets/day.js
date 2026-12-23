@@ -26,7 +26,7 @@
   function addCopyButtons(code) {
     if (!navigator.clipboard || !code.className) return;   // browsers only allow copying on https and localhost
     const text = code.textContent.trimEnd();
-    const isScript = /^#!|^\s+\S/m.test(text.replace(/\\\n/g, ""));
+    const isScript = /^#!|^\s+\S|<<EOF$/m.test(text.replace(/\\\n/g, ""));
     if (code.className !== "language-bash" || isScript) {
       code.parentElement.classList.add("whole");
       code.parentElement.prepend(copyButton(text));
