@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps from Zero</title>
+<meta name="description" content="A free 70-day course for complete beginners: from your first Linux command to a shop on several servers that repairs and updates itself.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/shared.js"></script>
+</head>
+<body>
+<a class="skip" href="#days">Skip to the days</a>
+<header class="wall">
+  <div class="wrap top">
+    <a class="name" href="index.html">DevOps from Zero</a>
+    <nav aria-label="Main">
+      <a href="index.html#days">The days</a>
+      <a href="day.html?doc=README.md#setting-up">Setting up</a>
+      <a href="day.html?doc=GLOSSARY.md">Glossary</a>
+      <button class="theme" type="button" id="theme">Dark</button>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <h1>From your first command to a shop that repairs itself</h1>
+    <div>
+      <p>Seventy days, about an hour each, for people who have never opened a terminal. You look after the servers of a small shop in Nakuru. It grows, things break, and you learn what to do.</p>
+      <p>It's free, and all of it happens on your own Linux laptop, in practice servers you can throw away.</p>
+      <a class="btn" id="go" href="day.html?d=1">Start with Day 1</a> <span class="sofar" id="sofar"></span>
+    </div>
+  </div>
+  <div class="wrap plan">
+    <h2>What you've built after each phase</h2>
+    <form class="steps" id="steps" aria-label="Phase"><label><input class="vh" type="radio" name="phase" value="1"><span>1</span></label><label><input class="vh" type="radio" name="phase" value="2"><span>2</span></label><label><input class="vh" type="radio" name="phase" value="3"><span>3</span></label><label><input class="vh" type="radio" name="phase" value="4"><span>4</span></label><label><input class="vh" type="radio" name="phase" value="5"><span>5</span></label><label><input class="vh" type="radio" name="phase" value="6"><span>6</span></label><label><input class="vh" type="radio" name="phase" value="7"><span>7</span></label><label><input class="vh" type="radio" name="phase" value="8"><span>8</span></label></form>
+    <p class="plan-says" id="says" aria-live="polite"></p>
+    <div class="frame" tabindex="0">
+<svg id="plan" viewBox="0 0 1140 470" role="img" aria-labelledby="says">
+<g data-from="3"><rect class="box" x="10" y="190" width="130" height="76"/><text class="t" x="24" y="218">Customers</text><text x="24" y="240">ask by name</text><text x="148" y="216">DNS</text></g>
+<g data-from="3" data-to="3"><path class="wire" d="M140 228H385V121H420"/><path d="M424 121l-10 -5v10z" fill="currentColor"/></g>
+<g data-from="4"><path class="wire" d="M140 228H196"/><path d="M200 228l-10 -5v10z" fill="currentColor"/><rect class="box" x="200" y="190" width="150" height="76"/><text class="t" x="214" y="218">lb-01</text><text x="214" y="240">HAProxy, HTTPS</text><path class="wire" d="M350 228H385V140H420M385 228V316H420"/><path d="M424 140l-10 -5v10z" fill="currentColor"/><path d="M424 316l-10 -5v10z" fill="currentColor"/></g>
+<g data-from="1"><rect class="box" x="424" y="92" width="190" height="58"/><text class="t" x="438" y="120">web-01</text><text x="438" y="142">the shop</text></g>
+<g data-from="2"><text x="424" y="172">starts by itself,</text><text x="424" y="190">backed up at 2:00</text></g>
+<g data-from="4"><rect class="box" x="424" y="284" width="190" height="58"/><text class="t" x="438" y="312">web-02</text><text x="438" y="334">the same again</text></g>
+<g data-from="5"><path class="wire" d="M614 121H650V228H686M614 313H650V228"/><path d="M690 228l-10 -5v10z" fill="currentColor"/><rect class="box" x="690" y="190" width="150" height="76"/><text class="t" x="704" y="218">db-01</text><text x="704" y="240">all the orders</text><path class="wire dash" d="M765 266V310"/><path d="M765 314l-5 -10h10z" fill="currentColor"/><rect class="box" x="690" y="314" width="150" height="58"/><text class="t" x="704" y="342">db-02</text><text x="704" y="364">follows db-01</text><rect class="box" x="200" y="314" width="150" height="84"/><text class="t" x="214" y="342">mon-01</text><text x="214" y="364">Prometheus</text><text x="214" y="384">rings the bell</text></g>
+<g data-from="6"><rect class="box" x="424" y="390" width="416" height="62"/><text class="t" x="438" y="418">control-01</text><text x="438" y="440">one command builds every server, from Git</text><path class="wire dash" d="M519 390V354"/><path d="M519 344l-5 10h10z" fill="currentColor"/></g>
+<g data-from="7"><rect class="box" x="424" y="10" width="416" height="56"/><text class="t" x="438" y="38">git push</text><text x="438" y="60">tested, packed, put in place, or taken back</text><path class="wire" d="M519 66V88"/><path d="M519 92l-5 -10h10z" fill="currentColor"/></g>
+<g data-from="8"><rect class="box dash" x="880" y="10" width="250" height="230"/><text class="t" x="894" y="38">A cluster</text><text x="894" y="60">replaces what dies</text><rect class="box" x="894" y="84" width="66" height="52"/><text x="908" y="115">shop</text><rect class="box" x="970" y="84" width="66" height="52"/><text x="984" y="115">shop</text><rect class="box" x="1046" y="84" width="66" height="52"/><text x="1060" y="115">shop</text><rect class="box" x="894" y="156" width="218" height="60"/><text x="908" y="182">one address for</text><text x="908" y="202">all of them</text><rect class="box" x="880" y="276" width="250" height="96"/><text class="t" x="894" y="304">Soko Safi</text><text x="894" y="326">a second shop: six servers,</text><text x="894" y="346">from a one-page letter</text></g>
+</svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="days"></div>
+<noscript><div class="wrap"><p>The list needs JavaScript. The same list is in the file SYLLABUS.md.</p></div></noscript>
+<section class="how">
+  <div class="wrap">
+    <div>
+      <h2>A machine checks your work</h2>
+      <p>Each day has one job, a folder for your answers, and tests. The tests start fresh servers, run your files in them, and tell you what's missing. You never have to wonder whether you got it right.</p>
+      <p>There's a solution for every day, and help for the mistakes people really make.</p>
+      <p><a href="day.html?doc=README.md#setting-up">Set up your laptop</a>. You need Linux, Docker, and about 10 GB of space.</p>
+    </div>
+<pre class="term">$ ./lab test 1
+<span class="bad">FAILED</span> test_day.py::test_where_am_i
+<span class="bad">FAILED</span> test_day.py::test_look_in_the_shop
+<span class="bad">FAILED</span> test_day.py::test_go_to_stock
+<span class="bad">FAILED</span> test_day.py::test_what_is_this
+<span class="bad">FAILED</span> test_day.py::test_kata_name_badge
+<span class="bad">5 failed</span> in 6.94s
+
+$ ./lab test 1
+<span class="good">5 passed in 6.66s</span></pre>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>DevOps from Zero is free to use, change and share, if you say where it's from (<a href="day.html?doc=README.md#licence-and-thanks">CC BY 4.0</a>). The shops and their people are made up.</p>
+    <p><a href="day.html?doc=SOURCES.md">Sources</a>. Last checked on 23 December 2026. Your progress stays in this browser.</p>
+  </div>
+</footer>
+
+<script src="assets/course.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+// A lesson: day.html?d=4. Or any other page of the course: day.html?doc=GLOSSARY.md. It shows the repository's own file.
+(async function () {
+  const { days, phases, guides } = window.COURSE;
+  const { isDone, doneOn, setDone, isTicked, tick, escape } = window.Shared;
+  const asked = new URLSearchParams(location.search);
+  const margin = document.getElementById("margin");
+  const sheet = document.getElementById("sheet");
+
+  // On your laptop the site is in /site/, and the lessons are one level up. Published, they're side by side.
+  const base = new URL(location.pathname.includes("/site/") ? "../" : "./", location.href);
+  const doc = asked.get("doc") || "";
+  const day = days.find((d) => (doc ? `${d.dir}/README.md` === doc : d.day === Number(asked.get("d") || 1)));
+  const file = new URL(day ? `${day.dir}/README.md` : doc || "README.md", base);
+  const pathOf = (url) => decodeURIComponent(url.href.slice(base.href.length).split("#")[0]);
+  if (!file.href.startsWith(base.href) || !file.pathname.endsWith(".md")) {
+    sheet.innerHTML = '<h1>There\'s no such page</h1><p><a href="index.html">All seventy days</a></p>';
+    return;
+  }
+
+  if (day) {
+    const phase = phases[day.phase - 1];
+    const start = day.servers.length ? `./lab start ${day.day}\n./lab shell\n` : "";
+    margin.innerHTML = `
+      <p class="big"><small>Day</small>${day.day}</p>
+      <p><a href="index.html#phase-${phase.phase}">Phase ${phase.phase}: ${escape(phase.title)}</a></p>
+      <details${innerWidth >= 900 || day.files.length < 5 ? " open" : ""}><summary>Your files (${day.files.length})</summary>
+      <ul>${day.files.map((f) => `<li><label><input type="checkbox" value="${escape(f)}"${isTicked(day.day, f) ? " checked" : ""}>
+        <code>${escape(f)}</code></label></li>`).join("")}</ul></details>
+      <h2>Commands</h2><pre><code>${start}./lab test ${day.day}</code></pre>
+      <div class="done" id="done" aria-live="polite"></div>`;
+    margin.addEventListener("change", (event) => tick(day.day, event.target.value, event.target.checked));
+    const box = document.getElementById("done");
+    const draw = () => {
+      box.innerHTML = isDone(day.day)
+        ? `<span class="ok">Done on ${doneOn(day.day)}</span><br><button class="plain">Not done after all</button>`
+        : '<button class="btn">The tests pass: done</button>';
+    };
+    box.addEventListener("click", (event) => {
+      if (event.target.tagName !== "BUTTON") return;
+      setDone(day.day, !isDone(day.day));
+      draw();
+      box.querySelector("button").focus();
+    });
+    draw();
+    const link = (d, word) => (d ? `<a href="day.html?d=${d.day}">${word} Day ${d.day}: ${escape(d.title)}</a>` : "<span></span>");
+    document.getElementById("next").innerHTML = link(days[day.day - 2], "Back to") + link(days[day.day], "On to");
+  } else {
+    margin.innerHTML = `<h2>Pages</h2><ul class="guides">${guides.map((g) => `<li><a href="day.html?doc=${g.path}"${
+      g.path === pathOf(file) ? ' aria-current="page"' : ""}>${escape(g.title)}</a></li>`).join("")}</ul>`;
+  }
+
+  const answer = await fetch(file).catch(() => null);
+  if (!answer?.ok || !window.marked) {
+    sheet.innerHTML = `<h1>This page didn't open</h1><p>Open the file itself: <a href="${escape(file.href)}">${escape(pathOf(file))}</a></p>`;
+    return;
+  }
+  sheet.innerHTML = window.marked.parse(await answer.text());
+  const title = sheet.querySelector("h1");
+  if (day || doc !== "README.md") document.title = `${title.textContent} · DevOps from Zero`;
+  if (day) title.textContent = day.title;   // the number is in the margin already
+  for (const heading of sheet.querySelectorAll("h2, h3")) {   // the same names GitHub gives them, so links to them work
+    heading.id = heading.textContent.toLowerCase().replace(/[^\w\- ]/g, "").replaceAll(" ", "-");
+  }
+  for (const a of sheet.querySelectorAll("a[href]")) {
+    const to = new URL(a.getAttribute("href"), file);
+    if (a.getAttribute("href").startsWith("#") || !to.href.startsWith(base.href)) continue;
+    a.href = to.pathname.endsWith(".md") ? `day.html?doc=${pathOf(to)}${to.hash}` : to.href;
+  }
+  for (const table of sheet.querySelectorAll("table")) {   // a wide table scrolls by itself, not the whole page
+    const frame = document.createElement("div");
+    frame.className = "scroll";
+    frame.tabIndex = 0;
+    table.replaceWith(frame);
+    frame.append(table);
+  }
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+})();
