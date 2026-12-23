@@ -3,8 +3,11 @@
 A day says which servers it needs in its lab.env file:
 
     SERVERS="web-01 web-02"    their names; one Docker container each
-    IMAGE=server               server, data (adds MySQL) or control (adds Ansible, Puppet, OpenTofu)
-    CONTROL="control-01"       servers in the list that use the control image instead (optional)
+    IMAGE=server               server, data (adds MySQL), monitor (adds Prometheus, Grafana)
+                               or control (adds Ansible, Puppet, OpenTofu)
+    DATA="db-01"               servers in the list that use the data image instead (optional)
+    MONITOR="mon-01"           the same, for the monitor image
+    CONTROL="control-01"       the same, for the control image
     SSH_KEY="id_ed25519"       make this SSH key for Amina on the first server, and let it into the others (optional)
     ALIASES="web-01=shop.duka.test"    extra names the lab's DNS gives a server (optional)
 
@@ -79,7 +82,7 @@ def find_day(number: int) -> Path:
 
 def read_env(day: Path) -> dict[str, str]:
     """The settings in the day's lab.env, or one ordinary server called web-01 if it has none."""
-    settings = {"SERVERS": "web-01", "IMAGE": "server", "CONTROL": "", "SSH_KEY": "", "ALIASES": ""}
+    settings = {"SERVERS": "web-01", "IMAGE": "server", "DATA": "", "MONITOR": "", "CONTROL": "", "SSH_KEY": "", "ALIASES": ""}
     path = day / "lab.env"
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -141,8 +144,9 @@ def start(day: Path, work: Path, prefix: str, booted: bool = True) -> dict[str, 
     servers skip systemd, which is quicker but means no services. Raises LabError if one doesn't start.
     """
     settings = read_env(day)
-    names, control = settings["SERVERS"].split(), settings["CONTROL"].split()
-    images = {n: ensure_image("control" if n in control else settings["IMAGE"]) for n in names}
+    names = settings["SERVERS"].split()
+    kinds = {name: kind.lower() for kind in ("DATA", "MONITOR", "CONTROL") for name in settings[kind].split()}
+    images = {n: ensure_image(kinds.get(n, settings["IMAGE"])) for n in names}
     net = f"{prefix}-net"
     made = docker("network", "create", "--label", LABEL, "--label", f"{LABEL}.lab={prefix}", net)
     if made.code != 0:

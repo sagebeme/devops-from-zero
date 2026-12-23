@@ -41,7 +41,8 @@ class Database:
             import pymysql
             self.connection = pymysql.connect(
                 host=host, user=os.environ.get("DUKA_DB_USER", "duka"), password=os.environ.get("DUKA_DB_PASSWORD", ""),
-                database=os.environ.get("DUKA_DB_NAME", "duka"), connect_timeout=2, autocommit=True)
+                database=os.environ.get("DUKA_DB_NAME", "duka"), connect_timeout=2, read_timeout=5, autocommit=True,
+                ssl={"check_hostname": False, "verify_mode": False})  # encrypted; the lab's MySQL signs its own certificate
         else:
             self.connection = sqlite3.connect(os.environ.get("DUKA_DATA", "/tmp/duka.db"), timeout=5, isolation_level=None)
 
@@ -52,14 +53,15 @@ class Database:
         return cursor
 
     def prepare(self):
-        """Make the tables and the first products if they aren't there."""
-        number = "INT AUTO_INCREMENT PRIMARY KEY" if self.mysql else "INTEGER PRIMARY KEY"
-        self.run(f"CREATE TABLE IF NOT EXISTS products (id {number}, name VARCHAR(80) UNIQUE, category VARCHAR(40), price_kes INT)")
-        self.run(f"CREATE TABLE IF NOT EXISTS orders (id {number}, product_id INT, quantity INT)")
-        ignore = "INSERT IGNORE" if self.mysql else "INSERT OR IGNORE"
+        """Make the tables and the first products if they aren't there. In MySQL, an administrator does it with schema.sql."""
+        if self.mysql:
+            return
+        self.run("CREATE TABLE IF NOT EXISTS products "
+                 "(id INTEGER PRIMARY KEY, name VARCHAR(80) UNIQUE, category VARCHAR(40), price_kes INT)")
+        self.run("CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, product_id INT, quantity INT)")
         if self.run("SELECT COUNT(*) FROM products").fetchone()[0] == 0:
             for product in PRODUCTS:
-                self.run(f"{ignore} INTO products (name, category, price_kes) VALUES (?, ?, ?)", product)
+                self.run("INSERT OR IGNORE INTO products (name, category, price_kes) VALUES (?, ?, ?)", product)
 
 
 def db():

@@ -1,0 +1,4 @@
+# Keeps the practice MySQL small, so that several fit on a laptop. A real server wants the opposite.
+[mysqld]
+performance_schema = OFF
+innodb_buffer_pool_size = 64M
