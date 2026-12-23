@@ -5,6 +5,8 @@
     servers  the day's servers, started like real ones and shared by all the day's tests
     server   the first of them
     fresh    the day's servers, new for every test, for tests that break things
+    play     runs an Ansible playbook on the control server
+    laptop   your own computer, for the days about Docker
 
 Everything is removed afterwards. If Docker isn't running the tests are skipped with a hint, unless
 LAB_REQUIRE=1 (tools/verify.py sets it), which makes that a failure so nothing passes by being skipped.
@@ -15,7 +17,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import socket
+import subprocess
 import sys
+import time
 import uuid
 from pathlib import Path
 
@@ -86,6 +91,53 @@ def play():
         recap = re.findall(r"^(\S+)\s+: ok=\d+\s+changed=(\d+)\s+unreachable=(\d+)\s+failed=(\d+)", result.out, re.M)
         return result, {host: int(changed) for host, changed, *_ in recap}
     return run
+
+
+class Laptop:
+    """Your own computer, for the days about Docker. `name` is unique: containers, volumes, networks and images whose names
+    start with it are removed after the tests."""
+
+    def __init__(self, folder: Path):
+        self.name = f"dt-{uuid.uuid4().hex[:8]}"
+        self.folder = folder
+        with socket.socket() as free:
+            free.bind(("127.0.0.1", 0))
+            self.port = free.getsockname()[1]
+
+    def run(self, command: str, timeout: float = 120, stdin: str | None = None, **env: str) -> labkit.Result:
+        """Run a line of Bash in the folder."""
+        try:
+            p = subprocess.run(["bash", "-c", command], cwd=self.folder, input=stdin, capture_output=True, text=True,
+                               timeout=timeout, env={**os.environ, **env})
+        except subprocess.TimeoutExpired:
+            pytest.fail(f"took longer than {timeout:.0f} seconds: {command}")
+        return labkit.Result(p.stdout, p.stderr, p.returncode)
+
+    def wait(self, command: str, seconds: float = 30) -> bool:
+        """Try `command` until it succeeds; False if it never does within `seconds`."""
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            if self.run(command).code == 0:
+                return True
+            time.sleep(0.3)
+        return False
+
+    def clean(self):
+        for kind, listing in (("container", "ps -a --format '{{.Names}}'"), ("volume", "volume ls -q"),
+                              ("network", "network ls --format '{{.Name}}'"), ("image", "images --format '{{.Repository}}:{{.Tag}}'")):
+            for name in self.run(f"docker {listing}").lines:
+                if name.startswith(self.name):
+                    self.run(f"docker {kind} rm -f {'-v ' if kind == 'container' else ''}'{name}'")
+
+
+@pytest.fixture(scope="module")
+def laptop(target):
+    """Your own computer, with Docker. Commands run in the folder that's being tested."""
+    computer = Laptop(target)
+    if computer.run("docker version").code != 0:
+        (pytest.fail if os.environ.get("LAB_REQUIRE") == "1" else pytest.skip)("Docker isn't running.")
+    yield computer
+    computer.clean()
 
 
 @pytest.hookimpl(hookwrapper=True)
