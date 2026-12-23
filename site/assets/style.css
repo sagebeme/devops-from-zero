@@ -54,12 +54,14 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 .steps label:hover span { border-color: var(--on-wall); }
 .steps input:checked + span { border-color: var(--marigold); color: var(--marigold); }
 .steps input:focus-visible + span { outline: 3px solid var(--marigold); outline-offset: -3px; }
-.plan-says { min-height: 3.2em; margin: 8px 0 14px; max-width: 72ch; }
+.plan .plain { color: inherit; margin-bottom: 14px; }
+.plan-says { min-height: 3.2em; margin: 8px 0 0; max-width: 72ch; }
 .plan-says b { color: var(--marigold); }
 .frame { overflow-x: auto; }
 .frame svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
 .frame g[data-from] { transition: opacity 200ms ease-out; }
 .frame g.off { opacity: 0; }
+.frame g.later { opacity: 0.22; } .frame g.later text { visibility: hidden; }   /* the sketch under the paint */
 .frame .box { fill: none; stroke: currentColor; stroke-width: 2; }
 .frame .wire { fill: none; stroke: currentColor; stroke-width: 2; }
 .frame .dash { stroke-dasharray: 5 6; }

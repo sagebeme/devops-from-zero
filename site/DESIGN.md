@@ -5,7 +5,7 @@
 ## Rules
 
 - **One wall.** The green field is the top of each page, flat, with a skirting line in marigold where it meets the ground. Everything below is quiet paper.
-- **The plan is the picture.** It's real text in an SVG, so it can be read, searched and translated. Every part has the name it has in the lessons. New parts of the chosen phase are marigold, and older ones are plain.
+- **The plan is the picture.** It's real text in an SVG, so it can be read, searched and translated. Every part has the name it has in the lessons. New parts of the chosen phase are marigold, older ones are plain, and later ones are a faint sketch without words. It opens on the phase you're in, so a newcomer meets one server and not twelve boxes.
 - **Marigold marks one thing at a time**: what's new in the plan, the way on (the one button), a finished day. It never carries the meaning alone.
 - **One typeface**, Archivo: narrow and heavy for painted headings, normal for reading. IBM Plex Mono only for real commands, file names and output.
 - **No cards, shadows, gradients, pills or icons.** Lines and space do the work. Corners are square.

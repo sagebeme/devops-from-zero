@@ -33,19 +33,26 @@
     "Push new code. It's tested, packed, put in place, and taken back if it's bad.",
     "The same shop in a cluster that replaces what dies. And a second shop, built by you alone.",
   ];
+  const steps = document.getElementById("steps");
+  const end = document.getElementById("end");
   function show(n) {
     for (const part of document.querySelectorAll("#plan [data-from]")) {
       const from = Number(part.dataset.from);
-      const hidden = from > n || Number(part.dataset.to || 8) < n;   // data-to: the last phase it's true for
-      part.classList.toggle("off", hidden);
+      const over = Number(part.dataset.to || 8) < n;   // data-to: the last phase it's true for
+      part.classList.toggle("off", over || (from > n && "to" in part.dataset));
+      part.classList.toggle("later", from > n && !("to" in part.dataset));
       part.classList.toggle("new", from === n);
-      part.setAttribute("aria-hidden", String(hidden));
+      part.setAttribute("aria-hidden", String(over || from > n));
     }
+    const added = document.querySelector("#plan .new").getBoundingClientRect();   // on a phone, scroll the plan to what's new
+    const frame = document.querySelector(".frame");
+    frame.scrollLeft += added.left + added.width / 2 - frame.getBoundingClientRect().left - frame.clientWidth / 2;
+    steps.elements[n - 1].checked = true;
+    end.textContent = n === 8 ? "Back to Phase 1" : "See where you'll end up";
     document.getElementById("says").innerHTML = `<b>After Phase ${n}, Day ${phases[n - 1].last}.</b> ${says[n - 1]}`;
   }
-  const steps = document.getElementById("steps");
-  const start = done && next ? next.phase : 8;   // newcomers see where it's going, and you see where you are
-  steps.elements[start - 1].checked = true;
+  const start = next ? next.phase : 8;
+  end.addEventListener("click", () => show(end.textContent.startsWith("Back") ? 1 : 8));
   steps.addEventListener("change", (event) => show(Number(event.target.value)));
   show(start);
 })();
