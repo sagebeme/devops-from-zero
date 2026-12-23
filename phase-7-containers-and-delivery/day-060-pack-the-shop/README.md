@@ -12,7 +12,7 @@ WORKDIR /app                            # work in this folder
 COPY requirements.txt .                 # from your folder into the image
 RUN pip install --no-cache-dir -r requirements.txt
 COPY duka.py .
-USER duka                               # not root
+USER 10001                              # not root
 CMD ["gunicorn", "--bind", "0.0.0.0:8000", "duka:app"]
 ```
 
@@ -24,7 +24,7 @@ docker history duka:1.0                 # the layers, with their sizes
 
 - **Each instruction makes a layer**, and Docker keeps them. If nothing changed up to a line, it's reused. So what changes rarely goes first: libraries before your own code. In the other order, each changed letter in `duka.py` installs everything again.
 - **A layer never forgets.** `COPY secret.txt` and then `RUN rm secret.txt`: the secret is still in the image. **`.dockerignore`** lists what Docker mustn't even look at.
-- **Not root.** Make a user, and switch with `USER`. Everything after that line runs as that user.
+- **Not root.** Make a user (`useradd --system --no-create-home --uid 10001 duka`), and switch with `USER 10001`. Everything after that line runs as that user. By number, because names mean nothing outside the image, and Kubernetes (Phase 8) checks the number.
 - **`CMD` with brackets** starts the program directly. Without brackets there's a shell in between, `docker stop` can't reach the program, waits 10 seconds, and kills it.
 - **Exact versions**, in `requirements.txt` too. Otherwise the box you build in March isn't the one you built in January.
 - **`HEALTHCHECK`** lets Docker ask how the program is, like HAProxy on Day 39.

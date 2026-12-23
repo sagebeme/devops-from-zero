@@ -4,13 +4,13 @@ WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-RUN useradd --system --no-create-home duka && install -d -o duka -g duka /data
+RUN useradd --system --no-create-home --uid 10001 duka && install -d -o duka -g duka /data
 
 COPY duka.py .
 
 ARG VERSION=dev
 ENV APP_VERSION=$VERSION DUKA_DATA=/data/duka.db
-USER duka
+USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=5s --timeout=3s --start-period=10s \
   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz')"]
