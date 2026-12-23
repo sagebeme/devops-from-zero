@@ -1,0 +1,24 @@
+# Kata: The Door Knows Everyone. HAProxy, with one server line for each host in the group web.
+- name: The load balancer
+  hosts: lb
+  become: true
+  tasks:
+    - name: HAProxy's settings are in place
+      ansible.builtin.template:
+        src: haproxy.cfg.j2
+        dest: /etc/haproxy/haproxy.cfg
+        mode: "0644"
+        validate: haproxy -c -f %s
+      notify: Restart HAProxy
+
+    - name: HAProxy is running, and starts by itself
+      ansible.builtin.service:
+        name: haproxy
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart HAProxy
+      ansible.builtin.service:
+        name: haproxy
+        state: restarted

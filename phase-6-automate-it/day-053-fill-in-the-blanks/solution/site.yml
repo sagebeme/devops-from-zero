@@ -1,0 +1,48 @@
+# Every shop in group_vars/web.yml, on every web server.
+- name: The shops
+  hosts: web
+  become: true
+  tasks:
+    - name: Each shop has a folder
+      ansible.builtin.file:
+        path: "/srv/shops/{{ item.name }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ shops }}"
+
+    - name: Each shop has a page
+      ansible.builtin.copy:
+        content: "<h1>{{ item.greeting }}</h1>\n"
+        dest: "/srv/shops/{{ item.name }}/index.html"
+        mode: "0644"
+      loop: "{{ shops }}"
+
+    - name: The shops' settings are in place
+      ansible.builtin.template:
+        src: shops.conf.j2
+        dest: /etc/nginx/sites-available/shops
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: The shops are switched on
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/shops
+        dest: /etc/nginx/sites-enabled/shops
+        state: link
+      notify: Reload Nginx
+
+    - name: Nginx accepts the settings
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Nginx is running, and starts by itself
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

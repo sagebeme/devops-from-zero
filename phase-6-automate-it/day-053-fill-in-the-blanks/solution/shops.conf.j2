@@ -1,0 +1,13 @@
+# Written by Ansible, from shops.conf.j2. Changes made here will be lost.
+server {
+    listen 80 default_server;
+    return 444;
+}
+{% for shop in shops %}
+
+server {
+    listen 80;
+    server_name {{ shop.name }}.duka.test;
+    root /srv/shops/{{ shop.name }};
+}
+{% endfor %}

@@ -1,0 +1,8 @@
+# The shops on the web servers: a name and a greeting each.
+shops:
+  - name: duka
+    greeting: Karibu Duka Letu
+  - name: mama
+    greeting: Mama Mboga
+  - name: fundi
+    greeting: Fundi Viatu
