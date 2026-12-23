@@ -1,0 +1,10 @@
+$TTL 300
+; The first two records are done for you. SOA says who looks after the zone; NS names its DNS server.
+@       IN SOA  ns1.dukaletu.example. admin.dukaletu.example. 2026122301 3600 600 604800 300
+@       IN NS   ns1.dukaletu.example.
+ns1     IN A    203.0.113.5
+; Add four records: the name itself, www, where email goes, and mail.
+@       IN A     203.0.113.10
+www     IN CNAME dukaletu.example.
+@       IN MX    10 mail.dukaletu.example.
+mail    IN A     203.0.113.20
