@@ -49,7 +49,7 @@ The app has two health pages: `/healthz` ("I'm alive") and `/readyz` ("I can do 
 
 ## The kata: A Smaller Cage
 
-If a stranger takes over the app, what can they touch? In `kata.conf`, write a drop-in with these limits: `NoNewPrivileges=yes` (can't gain more rights), `ProtectSystem=strict` (the whole disk is read-only, except its own state directory), `ProtectHome=yes` (no home folders) and `PrivateTmp=yes` (its own `/tmp`). `systemd-analyze security duka` gives a score before and after. The app must still take orders.
+If a stranger takes over the app, what can they touch? In `kata.conf`, write a drop-in with these limits: `NoNewPrivileges=yes` (can't gain more rights), `ProtectSystem=strict` (the whole disk is read-only, except its own state directory), `ProtectHome=yes` (no home folders) and `PrivateTmp=yes` (its own `/tmp`). `systemd-analyze security duka` gives a score before and after. The app must still take orders. (In the lab, systemd accepts all four, but a container isn't allowed to enforce the last three. On a real server it does.)
 
 ## When you're stuck
 
