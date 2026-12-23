@@ -20,7 +20,7 @@ openat(AT_FDCWD, "/etc/duka/x", O_RDONLY) = -1 ENOENT (No such file or directory
 
 `-1` means it failed, and the word after it says why. **`ENOENT`**: doesn't exist. **`EACCES`**: not allowed. **`ECONNREFUSED`**: nobody listens there. **`EMFILE`**: too many open files. **Careful:** `strace` slows a program down a lot. On a busy live server, use it for seconds.
 
-**A crowd.** `ab` (Day 32's package `apache2-utils`) sends many requests at once:
+**A crowd.** `ab` (from the package `apache2-utils`) sends many requests at once:
 
 ```bash
 ab -n 2000 -c 100 http://localhost/        # 2000 requests, 100 at a time

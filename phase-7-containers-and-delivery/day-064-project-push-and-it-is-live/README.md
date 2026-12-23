@@ -18,7 +18,7 @@ Everything from this phase, joined up. Wanjiru writes code, says `git push`, and
 
   Going back means pointing the link somewhere else. `ln -sfn` removes the old link and makes a new one, so for a moment there's none. Make it beside and move it over, and there's never a gap: `ln -sfn NEW current.new && mv -T current.new current`.
 - **`git --git-dir=REPO archive COMMIT | tar -x -C FOLDER`** unpacks one version, without Git's own files.
-- **`flock`** (Day 21) makes two pushes at once wait for each other.
+- **`flock`** locks a file. A second script that wants the same lock waits. So two pushes at once go one after the other.
 - **A robot gets only the rights it needs.** The user `deploy` owns the releases, and may do exactly one thing as root: restart the shop. That goes in a file in `/etc/sudoers.d/`: `deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart duka`. Check it with `visudo -cf FILE` first: a mistake in there locks `sudo` for everybody.
 
 On GitHub the parts have other names: the runner checks (Day 62), the registry keeps the box (Day 63), and a deploy job tells the server. The order is the same: **check, put in place, switch, ask if it's well, go back if not.**
