@@ -19,7 +19,7 @@ You don't need to know anything before Day 1. If you can open a file and type, y
 
 ## The story
 
-You are Amina. You look after the servers of **Duka Letu**, a small made-up grocery shop in Nairobi that's just gone online. Wanjiru writes the website, Otieno helps on Saturdays, and the owner asks questions. It starts as one page on one server. The shop grows, and things break. Each day has one job.
+You are Amina. You look after the servers of **Duka Letu**, a small made-up grocery shop in Nakuru that's just gone online. Wanjiru writes the website, Otieno helps on Saturdays, and the owner asks questions. It starts as one page on one server. The shop grows, and things break. Each day has one job.
 
 ## The eight phases
 
