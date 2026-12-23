@@ -48,7 +48,7 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 /* the plan */
 .plan { padding-bottom: 32px; }
 .plan h2 { font-size: 1.75rem; }
-.steps { display: flex; flex-wrap: wrap; gap: 0; margin: 14px 0 6px; padding: 0; border: 0; }
+.steps { display: flex; gap: 0; margin: 14px 0 6px; padding: 0; border: 0; }
 .steps label { cursor: pointer; flex: 0 1 48px; }
 .steps span { display: grid; place-items: center; height: 48px; border-bottom: 4px solid color-mix(in srgb, var(--on-wall) 35%, transparent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .steps label:hover span { border-color: var(--on-wall); }
