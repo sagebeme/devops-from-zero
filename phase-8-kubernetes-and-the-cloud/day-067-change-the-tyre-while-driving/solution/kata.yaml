@@ -1,0 +1,10 @@
+# Kata: Never Both. A PodDisruptionBudget for the shop.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: shop
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: shop
