@@ -1,0 +1,2 @@
+# /var/log/duka/*.log: every day, keep 7 old ones, compressed, and don't complain if there are none.
+# Write your answer below this line.
