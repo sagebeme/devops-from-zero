@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -75,6 +76,16 @@ def server(servers):
 @pytest.fixture
 def fresh(day, target):
     yield from _lab(day, target, booted=True)
+
+
+@pytest.fixture(scope="session")
+def play():
+    """play(server, "site.yml", "--check"): run a playbook with Ansible. Returns the Result, and per host how much it changed."""
+    def run(server, *args):
+        result = server.run("play " + " ".join(args), timeout=240)
+        recap = re.findall(r"^(\S+)\s+: ok=\d+\s+changed=(\d+)\s+unreachable=(\d+)\s+failed=(\d+)", result.out, re.M)
+        return result, {host: int(changed) for host, changed, *_ in recap}
+    return run
 
 
 @pytest.hookimpl(hookwrapper=True)

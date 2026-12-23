@@ -59,3 +59,5 @@ COPY --from=ghcr.io/opentofu/opentofu:1.13-minimal /usr/local/bin/tofu /usr/loca
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends ansible-core ansible-lint puppet-agent puppet-lint \
  && rm -rf /var/lib/apt/lists/*
+COPY play /usr/local/bin/play
+RUN chmod 755 /usr/local/bin/play

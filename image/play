@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# play PLAYBOOK [OPTIONS]: copy your files from /work to ~/play, then run ansible-playbook there.
+# The copy matters: Ansible ignores its settings in a folder that everyone may write to, and /work can be one.
+set -euo pipefail
+rm -rf ~/play
+cp -r --no-preserve=mode /work ~/play
+cd ~/play
+if [ $# -gt 0 ]; then exec ansible-playbook "$@"; fi
