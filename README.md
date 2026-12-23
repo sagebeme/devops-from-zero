@@ -57,19 +57,74 @@ You need a computer with **Linux**, 8 GB of memory, about 10 GB of free disk spa
 
 **On Windows:** install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) with Ubuntu, and do everything inside it. **On a Mac:** Docker Desktop should do. We haven't tested either.
 
-**1. The tools.** Open a terminal (on Ubuntu: `Ctrl`+`Alt`+`T`) and type this. It asks for your password, and shows nothing while you type it. That's normal.
+**Before you start: what this changes on your computer.** This part is on your real laptop, not in a practice server. It:
+
+- installs a few programs (`git`, `python3-venv`, `curl` and Docker), and adds Docker's address to the places Ubuntu gets programs from
+- lets your user run Docker without a password, which is as powerful as being the administrator
+- makes one folder, `devops-from-zero`, and lets Docker use up to about 10 GB of disk
+
+It doesn't change or delete your own files. Is it a work computer? Ask first. [Undoing it](#undoing-it) is further down.
+
+**1. The tools.** Open a terminal (on Ubuntu: `Ctrl`+`Alt`+`T`) and type these. The first refreshes Ubuntu's list of programs, and the second installs three small ones. `sudo` means "do this as the administrator": it asks for your password, and shows nothing while you type it. That's normal.
 
 ```bash
+sudo apt update
 sudo apt install git python3-venv curl
 ```
 
-**2. Docker**, which runs the practice servers. Follow [Docker's own instructions for Ubuntu](https://docs.docker.com/engine/install/ubuntu/), and then let yourself use it without `sudo`:
+**2. Docker**, the program that runs the practice servers. Maybe you have it already:
+
+```bash
+docker --version
+```
+
+If that prints a version, go on to "Use Docker without `sudo`". If it says `command not found`, install it. These are [Docker's own steps for Ubuntu](https://docs.docker.com/engine/install/ubuntu/) 22.04 and later. For another Linux, choose yours [on Docker's page](https://docs.docker.com/engine/install/).
+
+**Fetch Docker's key.** Ubuntu uses it to check that what you install really comes from Docker:
+
+```bash
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+```
+
+**Tell Ubuntu where Docker's programs are.** This is one long command: copy it whole, and press `Enter` at the end.
+
+```bash
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+```
+
+**Install it.** Answer `Y` when it asks:
+
+```bash
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+**Use Docker without `sudo`.** This puts you in the group of people who may:
 
 ```bash
 sudo usermod -aG docker "$USER"
 ```
 
-Log out and in again. **Know what that does:** whoever is in the group `docker` can do anything on this computer. On your own laptop that's fine.
+**Know what that does:** whoever is in the group `docker` can do anything on this computer. On your own laptop that's fine.
+
+**Log out of your computer and in again**, or it won't know about the group yet. Then see if it works:
+
+```bash
+docker run --rm hello-world
+```
+
+`Hello from Docker!` means you're ready.
 
 **3. The course.** This fetches it (less than 1 MB), unpacks it into a new folder `devops-from-zero`, and goes in:
 
@@ -122,17 +177,32 @@ Look into `solution/` after you've tried. Read it, close it, and write your own 
 
 ## If something doesn't work
 
-- **`Docker isn't installed`** or **`permission denied ... docker.sock`**: step 2 above. Did you log out and in again?
+- **`Docker isn't installed`**: step 2 of "Setting up".
+- **`permission denied ... docker.sock`**: you're not in the group `docker` yet. Did you log out and in again? `groups` shows the groups you're in.
+- **`Cannot connect to the Docker daemon`**: Docker is installed but not running. `sudo systemctl start docker`
+- **`conflicts`, while installing Docker**: an older Docker is in the way. Docker's page says [how to remove it](https://docs.docker.com/engine/install/ubuntu/#uninstall-old-versions).
 - **`No module named pytest`**: `. .venv/bin/activate`
 - **Is it me, or my laptop?** `./lab test 32 --solution` checks our answer. If that fails too, it's not you.
 - **The disk is full**: `docker system df` shows what Docker uses.
 
-To remove everything the course has made in Docker, when you've finished:
+## Undoing it
+
+When you've finished, this removes the course's practice servers and their images from Docker, and nothing else. **Your answers stay**: they're in the course's folder.
 
 ```bash
 ./lab stop && ./kube stop
 docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^(devops-lab-|duka-kube)' | xargs -r docker rmi
 ```
+
+What you made and fetched yourself in Phases 7 and 8 stays. `docker images` lists it, and `docker rmi NAME` removes one.
+
+To take back the right to use Docker without `sudo` (log out and in afterwards):
+
+```bash
+sudo gpasswd -d "$USER" docker
+```
+
+To remove Docker itself, follow [Docker's page](https://docs.docker.com/engine/install/ubuntu/#uninstall-docker-engine). **Careful:** that page also shows how to delete everything Docker keeps, for every project on this computer. And the course's folder is an ordinary folder: delete it when you no longer want your answers.
 
 ## The website
 
