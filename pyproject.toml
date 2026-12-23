@@ -6,4 +6,8 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib -p no:cacheprovider"
+python_files = ["test_day.py"]  # the learner's own tests, such as Day 62's, are not ours to run
 testpaths = ["phase-1-linux-and-the-shell"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["duka"]
