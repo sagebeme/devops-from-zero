@@ -1,0 +1,15 @@
+# Runs Prometheus as the user prometheus, on 127.0.0.1:9090, keeping 15 days of numbers.
+[Unit]
+Description=Prometheus
+After=network-online.target
+
+[Service]
+User=prometheus
+StateDirectory=prometheus
+ExecStart=/usr/local/bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/var/lib/prometheus \
+  --storage.tsdb.retention.time=15d --web.listen-address=127.0.0.1:9090
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

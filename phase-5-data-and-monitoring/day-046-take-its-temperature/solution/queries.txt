@@ -1,0 +1,5 @@
+# One PromQL question after each name.
+requests_per_second: sum(rate(duka_requests_total[5m]))
+error_percent: 100 * sum(rate(duka_requests_total{status=~"5.."}[5m])) / sum(rate(duka_requests_total[5m]))
+average_ms: 1000 * sum(rate(duka_request_seconds_total[5m])) / sum(rate(duka_requests_total[5m]))
+disk_free_percent: 100 * node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}

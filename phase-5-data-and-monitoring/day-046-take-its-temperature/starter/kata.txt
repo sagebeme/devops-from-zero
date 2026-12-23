@@ -1,0 +1,1 @@
+# Kata: Will It Fill Up? One PromQL question: the free bytes on / in 4 hours, judging by the last hour.

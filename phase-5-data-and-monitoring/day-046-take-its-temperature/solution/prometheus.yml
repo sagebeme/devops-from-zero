@@ -1,0 +1,14 @@
+# Visit itself, the shop (web-01:8000) and web-01's node_exporter (9100) every 5 seconds.
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: shop
+    static_configs:
+      - targets: ["web-01:8000"]
+  - job_name: node
+    static_configs:
+      - targets: ["web-01:9100"]

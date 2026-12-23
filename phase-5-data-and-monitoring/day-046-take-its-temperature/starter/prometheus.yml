@@ -1,0 +1,2 @@
+# Visit itself, the shop (web-01:8000) and web-01's node_exporter (9100) every 5 seconds.
+# Write your answer below this line.

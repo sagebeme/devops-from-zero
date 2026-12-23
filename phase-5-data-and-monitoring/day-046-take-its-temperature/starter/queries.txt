@@ -1,0 +1,5 @@
+# One PromQL question after each name.
+requests_per_second:
+error_percent:
+average_ms:
+disk_free_percent:
