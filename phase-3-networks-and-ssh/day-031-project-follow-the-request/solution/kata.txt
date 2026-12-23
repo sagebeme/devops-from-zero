@@ -1,0 +1,6 @@
+the browser draws the page=6
+DNS gives the address=2
+the server sends status 200=5
+you press Enter=1
+TCP's three-way handshake=3
+the browser sends GET /=4
