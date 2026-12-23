@@ -1,0 +1,9 @@
+# Tells Grafana about Prometheus at http://127.0.0.1:9090, with the uid "prometheus".
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://127.0.0.1:9090
+    isDefault: true

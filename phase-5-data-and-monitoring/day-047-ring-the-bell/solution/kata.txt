@@ -1,0 +1,5 @@
+nobody can pay, since 3 minutes=page
+the certificate runs out in 12 days=ticket
+one of two web servers restarted once and is fine=nothing
+the processor was at 95% for 20 seconds=nothing
+last night's backup failed=ticket

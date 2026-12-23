@@ -1,0 +1,5 @@
+nobody can pay, since 3 minutes=
+the certificate runs out in 12 days=
+one of two web servers restarted once and is fine=
+the processor was at 95% for 20 seconds=
+last night's backup failed=

@@ -1,0 +1,25 @@
+# ShopDown (page), ShopErrors (page) and DiskFilling (ticket). The README has the limits.
+groups:
+  - name: shop
+    rules:
+      - alert: ShopDown
+        expr: up{job="shop"} == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "The shop on {{ $labels.instance }} doesn't answer"
+      - alert: ShopErrors
+        expr: 100 * sum(rate(duka_requests_total{status=~"5.."}[5m])) / sum(rate(duka_requests_total[5m])) > 5
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $value | printf \"%.0f\" }}% of the shop's requests fail"
+      - alert: DiskFilling
+        expr: 100 * node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 15
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Only {{ $value | printf \"%.0f\" }}% of the disk is free on {{ $labels.instance }}"

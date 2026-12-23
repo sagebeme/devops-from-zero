@@ -1,0 +1,2 @@
+# severity="page" goes to http://127.0.0.1:9099/phone, everything else to /tickets, grouped by alertname.
+# Write your answer below this line.
