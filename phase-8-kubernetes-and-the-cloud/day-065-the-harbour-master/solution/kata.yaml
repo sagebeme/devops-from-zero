@@ -1,0 +1,18 @@
+# Kata: Every Night at Two. The CronJob stocktake.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: stocktake
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Africa/Nairobi
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: stocktake
+              image: duka-kube:1.0
+              command: [python, -c, "print('counted')"]
