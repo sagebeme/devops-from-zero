@@ -116,6 +116,11 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 .sheet li { margin-bottom: 0.35em; }
 .sheet li > pre { margin-top: 0.5em; }
 .sheet pre { background: var(--ground-2); padding: 14px 16px; overflow-x: auto; line-height: 1.6; margin: 0 0 1.2em; }
+.row { display: flex; justify-content: space-between; gap: 16px; width: max-content; min-width: 100%; min-height: 1.6em; }
+.copy { position: sticky; right: 0; align-self: start; flex: none; min-height: 24px; padding: 0 6px; font: 600 0.8125rem/1 var(--sans); color: var(--link); background: var(--ground-2); border: 0; cursor: pointer; user-select: none; }
+.copy:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sheet .copy { right: -16px; margin-right: -16px; padding-right: 16px; }   /* over the block's own edge, so no text shows beside it */
+.whole .copy { float: right; }
 .sheet :not(pre) > code { background: var(--ground-2); padding: 0.1em 0.3em; overflow-wrap: anywhere; }
 .sheet blockquote { margin: 0 0 1em; padding-left: 20px; border-left: 4px solid var(--marigold); }
 .scroll { overflow-x: auto; margin-bottom: 1.2em; }

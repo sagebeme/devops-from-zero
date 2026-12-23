@@ -11,6 +11,10 @@
 - **No cards, shadows, gradients, pills or icons.** Lines and space do the work. Corners are square.
 - **No invented numbers.** The days, files and servers come from `assets/course.js`, which is made from the lessons.
 
+## Copying commands
+
+Each command has its own Copy button, and its comment stays behind. There's never one button for a list of commands: some are for the laptop and the next is for the server. Scripts and settings files have one button for the whole. Output has none.
+
 ## Colours
 
 | Name | Light | Dark | For |

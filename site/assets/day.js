@@ -5,6 +5,42 @@
   const asked = new URLSearchParams(location.search);
   const margin = document.getElementById("margin");
   const sheet = document.getElementById("sheet");
+  const copied = document.getElementById("copied");
+
+  function copyButton(text) {
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.type = "button";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", `Copy ${text.split("\n")[0]}`);
+    button.addEventListener("click", async () => {
+      const worked = await navigator.clipboard.writeText(text).then(() => true, () => false);
+      button.textContent = copied.textContent = worked ? "Copied" : "Not copied";
+      setTimeout(() => { button.textContent = "Copy"; copied.textContent = ""; }, 1500);
+    });
+    return button;
+  }
+
+  // Commands are copied one at a time: some are for your laptop and the next for the server, so never all at once.
+  // Scripts and settings files only make sense whole. A block with no language is output, and nobody types that.
+  function addCopyButtons(code) {
+    if (!navigator.clipboard || !code.className) return;   // browsers only allow copying on https and localhost
+    const text = code.textContent.trimEnd();
+    const isScript = /^#!|^\s+\S/m.test(text.replace(/\\\n/g, ""));
+    if (code.className !== "language-bash" || isScript) {
+      code.parentElement.classList.add("whole");
+      code.parentElement.prepend(copyButton(text));
+      return;
+    }
+    code.replaceChildren(...text.split(/(?<!\\)\n/).map((line) => {
+      const row = document.createElement("span");
+      row.className = "row";
+      row.append(`${line}\n`);
+      const command = line.replace(/(^|\s+)#\s.*$/, "");
+      if (command.trim()) row.append(copyButton(command));
+      return row;
+    }));
+  }
 
   // On your laptop the site is in /site/, and the lessons are one level up. Published, they're side by side.
   const base = new URL(location.pathname.includes("/site/") ? "../" : "./", location.href);
@@ -26,8 +62,9 @@
       <details${innerWidth >= 900 || day.files.length < 5 ? " open" : ""}><summary>Your files (${day.files.length})</summary>
       <ul>${day.files.map((f) => `<li><label><input type="checkbox" value="${escape(f)}"${isTicked(day.day, f) ? " checked" : ""}>
         <code>${escape(f)}</code></label></li>`).join("")}</ul></details>
-      <h2>Commands</h2><pre><code>${start}./lab test ${day.day}</code></pre>
+      <h2>Commands</h2><pre><code class="language-bash">${start}./lab test ${day.day}</code></pre>
       <div class="done" id="done" aria-live="polite"></div>`;
+    addCopyButtons(margin.querySelector("pre code"));
     margin.addEventListener("change", (event) => tick(day.day, event.target.value, event.target.checked));
     const box = document.getElementById("done");
     const draw = () => {
@@ -66,6 +103,7 @@
     if (a.getAttribute("href").startsWith("#") || !to.href.startsWith(base.href)) continue;
     a.href = to.pathname.endsWith(".md") ? `day.html?doc=${pathOf(to)}${to.hash}` : to.href;
   }
+  sheet.querySelectorAll("pre code").forEach(addCopyButtons);
   for (const table of sheet.querySelectorAll("table")) {   // a wide table scrolls by itself, not the whole page
     const frame = document.createElement("div");
     frame.className = "scroll";
