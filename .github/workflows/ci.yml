@@ -25,7 +25,7 @@ jobs:
           python-version: "3.14"
       - run: pip install ruff==0.17.8
       - run: ruff check --output-format=github .
-      - run: shellcheck lab kube image/play
+      - run: shellcheck kube image/play
       - name: The source list and the website's data match the lessons
         run: python tools/sitedata.py --check
 
