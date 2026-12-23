@@ -1,0 +1,6 @@
+Someone was careless with the settings=no
+The change was made on the live server, because there was no other place to try it=yes
+The night shift should have noticed=no
+No alert fired for 25 minutes, because only the processor was being watched=yes
+Everyone will be more careful from now on=no
+A test now fails if MySQL can't be reached from the web servers=yes
