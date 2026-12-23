@@ -1,0 +1,4 @@
+packages=2
+restart_when=/etc/nginx/conf.d/photos.conf
+order=user
+every_run=count the photos
