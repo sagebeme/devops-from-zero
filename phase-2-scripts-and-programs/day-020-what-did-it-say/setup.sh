@@ -23,6 +23,6 @@ E
 echo "one" > /var/log/duka/orders.log
 systemctl daemon-reload
 systemctl start duka-till
-for _ in $(seq 40); do [ "$(cat /srv/duka/runs 2>/dev/null)" = 3 ] && break; sleep 0.2; done
+for _ in $(seq 225); do [ "$(cat /srv/duka/runs 2>/dev/null)" = 3 ] && break; sleep 0.2; done
 sleep 0.5
 journalctl --sync

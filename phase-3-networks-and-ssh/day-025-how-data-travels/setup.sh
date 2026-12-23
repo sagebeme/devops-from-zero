@@ -20,5 +20,5 @@ http.server.ThreadingHTTPServer(("", 8000), Site).serve_forever()
 E
 systemd-run -q --unit site python3 /srv/duka/site.py
 systemd-run -q --unit leaflets bash -c 'nc -u -l -k 5140 > /tmp/leaflets'
-for _ in $(seq 30); do ss -tlnH | grep -q ':8000 ' && ss -ulnH | grep -q ':5140 ' && exit 0; sleep 0.2; done
+for _ in $(seq 225); do ss -tlnH | grep -q ':8000 ' && ss -ulnH | grep -q ':5140 ' && exit 0; sleep 0.2; done
 exit 1

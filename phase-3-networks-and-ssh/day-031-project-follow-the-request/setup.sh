@@ -21,4 +21,4 @@ http.server.ThreadingHTTPServer(("", 8000), Site).serve_forever()
 E
 systemd-run -q --unit site python3 /srv/duka/site.py
 systemd-run -q --unit site80 python3 -m http.server 80 --directory /srv/duka
-for port in 80 8000; do for _ in $(seq 40); do nc -z localhost "$port" && break; sleep 0.2; done; done
+for port in 80 8000; do for _ in $(seq 225); do nc -z localhost "$port" && break; sleep 0.2; done; done

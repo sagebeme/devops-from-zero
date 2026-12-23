@@ -25,5 +25,5 @@ class App(http.server.BaseHTTPRequestHandler):
 http.server.ThreadingHTTPServer(("", 8000), App).serve_forever()
 E
 systemd-run -q --unit duka python3 /srv/duka/app.py
-for _ in $(seq 40); do nc -z localhost 8000 && exit 0; sleep 0.2; done
+for _ in $(seq 225); do nc -z localhost 8000 && exit 0; sleep 0.2; done
 exit 1

@@ -36,7 +36,7 @@ case $(hostname) in
       > /etc/systemd/system/old-site.service
     systemctl daemon-reload
     systemctl enable --quiet --now old-site 2> /dev/null
-    for _ in $(seq 50); do nc -z localhost 80 && break; sleep 0.1; done
+    for _ in $(seq 450); do nc -z localhost 80 && break; sleep 0.1; done
     ;;
   nakuru) chown root:root /srv/duka/data ;;
   eldoret) { ufw allow 22/tcp; ufw default deny incoming; ufw --force enable; } > /dev/null ;;

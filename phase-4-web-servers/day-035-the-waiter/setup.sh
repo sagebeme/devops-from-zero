@@ -24,4 +24,4 @@ E
 echo "Duka Letu logo" > /srv/duka/static/logo.txt
 echo "<h1>Samahani, we'll be back in a minute</h1>" > /srv/duka/static/sorry.html
 systemd-run -q --unit kitchen python3 /srv/duka/kitchen.py
-for _ in $(seq 40); do nc -z localhost 8000 && break; sleep 0.2; done
+for _ in $(seq 225); do nc -z localhost 8000 && break; sleep 0.2; done

@@ -18,7 +18,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
 http.server.ThreadingHTTPServer(("", 80), Admin).serve_forever()
 E
 systemd-run -q --unit admin python3 /srv/duka/admin.py
-for _ in $(seq 40); do nc -z localhost 80 && break; sleep 0.2; done
+for _ in $(seq 225); do nc -z localhost 80 && break; sleep 0.2; done
 systemd-run -q --unit visitor bash -c 'while true; do curl -s -u wanjiru:maziwa-lala http://localhost/ > /dev/null; sleep 1; done'
 {
   for i in $(seq 9); do echo "Mar 14 02:00:0$i web-01 sshd-session[70$i]: Failed password for root from 203.0.113.50 port 5100$i ssh2"; done

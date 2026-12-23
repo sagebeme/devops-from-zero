@@ -12,7 +12,7 @@ if [ "$(hostname)" = acme-01 ]; then
   "profiles": {"default": {"description": "64 days, like Let's Encrypt from February 2027", "validityPeriod": 5529600}}}}
 E
   systemd-run -q --unit pebble -E PEBBLE_VA_NOSLEEP=1 -E PEBBLE_WFE_NONCEREJECT=0 pebble -config /etc/pebble/config.json
-  for _ in $(seq 40); do nc -z localhost 14000 && exit 0; sleep 0.2; done
+  for _ in $(seq 225); do nc -z localhost 14000 && exit 0; sleep 0.2; done
   exit 1
 fi
 mkdir -p /srv/duka/site && echo "<h1>Duka Letu, trusted</h1>" > /srv/duka/site/index.html

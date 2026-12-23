@@ -167,7 +167,7 @@ def start(day: Path, work: Path, prefix: str, booted: bool = True) -> dict[str, 
     if settings["SSH_KEY"]:
         share_key(settings["SSH_KEY"], list(servers.values()))
     for server in servers.values():
-        if booted and not server.wait("systemctl is-system-running 2>&1 | grep -qE 'running|degraded'", 40):
+        if booted and not server.wait("systemctl is-system-running 2>&1 | grep -qE 'running|degraded'", 90):
             stop(prefix)
             raise LabError(f"{server.name} started but isn't ready. Try: ./lab stop, then start again.")
         if (day / "setup.sh").is_file():

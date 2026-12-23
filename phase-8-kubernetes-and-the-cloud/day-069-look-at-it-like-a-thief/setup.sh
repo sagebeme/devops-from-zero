@@ -37,4 +37,4 @@ WantedBy=multi-user.target
 E
 systemctl daemon-reload
 systemctl enable --quiet --now duka file-share 2> /dev/null
-for _ in $(seq 50); do nc -z localhost 9000 && nc -z localhost 80 && break; sleep 0.1; done
+for _ in $(seq 450); do nc -z localhost 9000 && nc -z localhost 80 && break; sleep 0.1; done

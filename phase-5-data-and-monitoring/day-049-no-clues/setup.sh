@@ -30,5 +30,5 @@ E
 systemctl daemon-reload
 systemctl enable --quiet nginx till 2> /dev/null
 systemctl start nginx till
-for _ in $(seq 100); do [ "$(stat -c %s /var/log/till.log 2> /dev/null || echo 0)" -ge 60000000 ] && break; sleep 0.1; done
+for _ in $(seq 450); do [ "$(stat -c %s /var/log/till.log 2> /dev/null || echo 0)" -ge 60000000 ] && break; sleep 0.1; done
 rm /var/log/till.log

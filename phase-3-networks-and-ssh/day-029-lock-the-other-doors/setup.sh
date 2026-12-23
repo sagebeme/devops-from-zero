@@ -7,5 +7,5 @@ for port in 80 443 8000 9999; do
 done
 ufw allow 9999/tcp > /dev/null
 for port in 80 443 8000 9999; do
-  for _ in $(seq 40); do nc -z localhost "$port" && break; sleep 0.2; done
+  for _ in $(seq 225); do nc -z localhost "$port" && break; sleep 0.2; done
 done
