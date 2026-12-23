@@ -6,20 +6,47 @@ Duka Letu is a small grocery shop in Nakuru, made up for this course, and it's a
 
 Before you change anything on a server, you look around. Today you find out where you are, what's there, and who the server thinks you are.
 
+## Before you start: make your server
+
+Your laptop doesn't have a folder `/srv/duka`, a user `amina` or a shop. They're in a **practice server**: a small, separate Linux computer that runs inside your laptop. You make it with one command, and you can throw it away whenever you like. Today's commands belong in there: on your laptop, `ls /srv/duka` only says `No such file or directory`.
+
+1. **Once only:** [set up your laptop](../../README.md#setting-up). That gets you Docker, which runs the server, and the course's folder.
+2. Open a terminal and go into the course's folder. If you unpacked it in your home folder:
+
+```bash
+cd ~/devops-from-zero
+```
+
+3. Make the server. The very first time this downloads about 460 MB and takes a few minutes. After that it takes seconds. It has worked when you read `Day 1 is ready.`
+
+```bash
+./lab start 1
+```
+
+4. Go inside:
+
+```bash
+./lab shell
+```
+
+The start of the line now says `amina@web-01`. That's how you always know where you are: **`amina@` means the practice server, your own name means your laptop.** You're Amina, and the server is called `web-01`. Somebody has already put the shop's files in it, in `/srv/duka`.
+
+Type `exit` to come back to your laptop. `./lab shell` takes you in again, and `./lab stop` removes the server when you've finished for the day. Your answers are on the laptop, so they stay.
+
 ## What you'll use
 
 The window you type into is the **terminal**. The program inside it that reads your line and runs it is the **shell** (yours is called Bash). A line you type is a **command**.
 
 ```bash
 pwd                 # print working directory: "which folder am I in?"
-ls                  # list what's in this folder
+ls                  # list what's in this folder (nothing yet: your home is empty)
 ls /srv/duka        # list what's in another folder
 ls -l /srv/duka     # -l: long form, with size, owner and date
 ls -a /srv/duka     # -a: all, including names that start with a dot
 cd /srv/duka        # change directory: go there
 cd ..               # go up one folder
 cd                  # go home
-file notes          # say what kind of file it is
+file /srv/duka/notice.txt    # say what kind of file it is
 ```
 
 - Everything on Linux hangs from one folder called `/`, the **root** folder. `/srv/duka` means "start at `/`, go into `srv`, then into `duka`". That address is a **path**.
@@ -31,20 +58,15 @@ file notes          # say what kind of file it is
 
 ## Steps
 
-**Safe:** all of this happens in a practice server on your laptop, and you can throw it away.
+**Safe:** you can't harm your laptop from inside the practice server.
 
-```bash
-./lab start 1       # on your laptop: make the server
-./lab shell         # go inside it. The prompt changes to amina@web-01
-```
-
-1. Look around first. Type each command above and read what comes back. Leave with `exit`.
+1. Look around first. In the server (`amina@web-01`), type each command from "What you'll use" and read what comes back. Leave with `exit`.
 2. On your **laptop**, open the `starter/` folder in any text editor and write each answer as one or two commands:
    - `0-where_am_i.sh`: print the folder you're in.
    - `1-look_in_the_shop.sh`: list everything in `/srv/duka`, hidden files too, in the long form.
    - `2-go_to_stock.sh`: go into `/srv/duka/stock`, print where you are, then list what's there.
    - `3-what_is_this.sh`: `/srv/duka/delivery` has no ending like `.txt`. Say what kind of file it is.
-3. Try a script inside the server. Your `starter/` folder appears there as `/work`:
+3. Try a script inside the server (`./lab shell`). Your `starter/` folder appears there as `/work`:
 
 ```bash
 bash /work/0-where_am_i.sh
@@ -58,7 +80,7 @@ In `kata.sh`, print your user name, an `@`, and the server's name, on one line: 
 
 ## When you're stuck
 
-- **`No such file or directory`**: the path is wrong. `srv/duka` without the first `/` means "in the folder I'm in now".
+- **`No such file or directory`**: does the line start with `amina@web-01`? If not, you're still on your laptop: `./lab shell`. If it does, the path is wrong. `srv/duka` without the first `/` means "in the folder I'm in now".
 - **`cd` seems to do nothing after the script ends**: right. A script runs in its own shell, so when it ends you're back where you were. Inside the script the `cd` did work.
 - **`./lab: No such file or directory`**: run it on the laptop, in the course's main folder, not inside the server.
 - **The kata prints on two lines**: use one `echo` with both parts inside it, not two commands.

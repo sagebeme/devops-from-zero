@@ -97,7 +97,7 @@ The first line makes a private place for the course's Python packages, and the s
 ./lab shell
 ```
 
-The first start takes a few minutes. When the line in front of your cursor changes to `amina@web-01`, you're inside your first server. Type `exit` to come back. Now open [Day 1](phase-1-linux-and-the-shell/day-001-your-first-server/README.md).
+**What that does:** `./lab start 1` makes a practice server, a small, separate Linux computer inside your laptop, and puts Day 1's files in it. `./lab shell` takes you in. The first start takes a few minutes. When the line in front of your cursor changes to `amina@web-01`, you're inside your first server. Type `exit` to come back. Now open [Day 1](phase-1-linux-and-the-shell/day-001-your-first-server/README.md).
 
 ## How a day works
 
@@ -109,8 +109,8 @@ phase-4-web-servers/day-032-open-for-business/
 └── test_day.py    the tests
 ```
 
-1. Read the README.
-2. `./lab start 32` starts the day's servers, and `./lab shell` takes you in. Try things out.
+1. Read the brief. Then, **before you try any command**, make the day's servers: `./lab start 32`. `./lab shell` takes you in.
+2. Read on, and try things out in there. The line starts with `amina@` when you're in a practice server, and with your own name when you're on your laptop. The shop's folders, like `/srv/duka`, are only in the server.
 3. Write your answers in `starter/`, with any editor on your laptop. Inside the server the same folder is `/work`.
 4. `./lab test 32` runs them in fresh servers, and says what's missing.
 5. Do the **kata**, a small puzzle to finish with.
