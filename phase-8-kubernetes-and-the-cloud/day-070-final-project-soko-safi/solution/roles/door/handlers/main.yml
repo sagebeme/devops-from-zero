@@ -1,0 +1,5 @@
+# After a change of settings.
+- name: Restart HAProxy
+  ansible.builtin.service:
+    name: haproxy
+    state: restarted

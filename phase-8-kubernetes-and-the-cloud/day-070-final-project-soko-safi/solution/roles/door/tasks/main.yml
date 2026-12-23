@@ -1,0 +1,22 @@
+# The load balancer in front of the web servers, with the certificate.
+- name: Certificate and key are in place, in one file
+  ansible.builtin.copy:
+    content: "{{ lookup('file', door_tls ~ '/soko.crt') }}\n{{ lookup('file', door_tls ~ '/soko.key') }}\n"
+    dest: /etc/haproxy/soko.pem
+    mode: "0600"
+  no_log: true
+  notify: Restart HAProxy
+
+- name: HAProxy's settings are in place
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    mode: "0644"
+    validate: haproxy -c -f %s
+  notify: Restart HAProxy
+
+- name: HAProxy is running, and starts by itself
+  ansible.builtin.service:
+    name: haproxy
+    state: started
+    enabled: true

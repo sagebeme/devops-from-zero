@@ -1,0 +1,44 @@
+# A new version of the shop, on one server after the other. update.sh runs this.
+- name: Ask every server about itself
+  hosts: all
+  gather_facts: true
+
+- name: One web server at a time
+  hosts: web
+  become: true
+  serial: 1
+  vars:
+    update_door: nc -U -N -w 2 /run/haproxy-admin.sock
+  pre_tasks:
+    - name: The door sends nobody here any more
+      ansible.builtin.command:
+        cmd: "{{ update_door }}"
+        stdin: "set server shops/{{ inventory_hostname }} state maint"
+      delegate_to: "{{ groups['lb'][0] }}"
+      changed_when: true
+
+    - name: The customers who are inside finish
+      ansible.builtin.pause:
+        seconds: 2
+
+  roles:
+    - role: shop
+
+  post_tasks:
+    - name: The restart happens now, not at the end
+      ansible.builtin.meta: flush_handlers
+
+    - name: This server is well again
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8000/readyz
+      register: update_answer
+      until: update_answer.status == 200
+      retries: 20
+      delay: 1
+
+    - name: The door sends customers here again
+      ansible.builtin.command:
+        cmd: "{{ update_door }}"
+        stdin: "set server shops/{{ inventory_hostname }} state ready"
+      delegate_to: "{{ groups['lb'][0] }}"
+      changed_when: true

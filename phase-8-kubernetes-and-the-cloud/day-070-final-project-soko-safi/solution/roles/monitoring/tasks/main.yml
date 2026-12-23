@@ -1,0 +1,43 @@
+# Prometheus, which visits both web servers.
+- name: Prometheus has its own user
+  ansible.builtin.user:
+    name: prometheus
+    system: true
+    create_home: false
+    shell: /usr/sbin/nologin
+
+- name: The folder for its settings is there
+  ansible.builtin.file:
+    path: /etc/prometheus
+    state: directory
+    mode: "0755"
+
+- name: The rules are in place
+  ansible.builtin.copy:
+    src: alerts.yml
+    dest: /etc/prometheus/alerts.yml
+    mode: "0644"
+    validate: promtool check rules %s
+  notify: Restart Prometheus
+
+- name: The settings are in place
+  ansible.builtin.template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+    mode: "0644"
+    validate: promtool check config %s
+  notify: Restart Prometheus
+
+- name: The service is in place
+  ansible.builtin.copy:
+    src: prometheus.service
+    dest: /etc/systemd/system/prometheus.service
+    mode: "0644"
+  notify: Restart Prometheus
+
+- name: Prometheus is running, and starts by itself
+  ansible.builtin.systemd_service:
+    name: prometheus
+    state: started
+    enabled: true
+    daemon_reload: true

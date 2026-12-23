@@ -1,0 +1,2 @@
+# What may come in besides SSH: a list of {port: 80} (from everyone) and {port: 8000, from: lb-01} (from one server).
+firewall_open: []

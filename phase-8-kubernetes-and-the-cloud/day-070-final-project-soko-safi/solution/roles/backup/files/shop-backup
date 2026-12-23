@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Back up the shop's database, prove that the backup can be restored, and only then keep it. Runs as root, every night.
+set -euo pipefail
+folder=/var/backups/shop
+new="$folder/shop-$(date +%Y-%m-%d_%H%M%S).sql.gz"
+install -d -m 700 "$folder"
+trap 'rm -f "$new.part"; mysql -e "DROP DATABASE IF EXISTS shop_check"' EXIT
+
+mysqldump --single-transaction --quick duka | gzip > "$new.part"
+
+mysql -e "DROP DATABASE IF EXISTS shop_check; CREATE DATABASE shop_check"
+zcat "$new.part" | mysql shop_check
+for table in products orders; do
+  there=$(mysql -N shop_check -e "SELECT COUNT(*) FROM $table")
+  # The shop goes on selling meanwhile, so the live table may have a few more. It never has fewer.
+  live=$(mysql -N duka -e "SELECT COUNT(*) FROM $table")
+  if (( there == 0 && live > 0 || there > live )); then
+    echo "The backup doesn't match: $table has $there rows in it, and $live in the shop." >&2
+    exit 1
+  fi
+done
+
+mv "$new.part" "$new"
+find "$folder" -name 'shop-*.sql.gz' -mtime +14 -delete
+echo "$new"

@@ -1,0 +1,6 @@
+# Restart the shop after a change.
+- name: Restart the shop
+  ansible.builtin.systemd_service:
+    name: duka
+    state: restarted
+    daemon_reload: true

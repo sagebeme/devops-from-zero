@@ -1,0 +1,5 @@
+I built the servers for a small online market, from six empty machines, with one command.
+Customers come through a load balancer with HTTPS, and behind it are two web servers, so that when one dies the other goes on selling and nobody notices.
+The orders are in a MySQL database that only those two servers can reach, with a user who can add orders and can't delete them.
+Every night the database is backed up, and the script restores each backup into a second database and counts the rows, so I know that it works and don't just hope.
+Next time I'd copy the backups to another place from the first day, because now they'd be lost together with the database server.

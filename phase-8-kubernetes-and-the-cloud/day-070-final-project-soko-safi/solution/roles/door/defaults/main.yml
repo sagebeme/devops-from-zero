@@ -1,0 +1,2 @@
+# Where the certificate and its key are, on the machine you run Ansible on.
+door_tls: "{{ lookup('env', 'HOME') }}/tls"

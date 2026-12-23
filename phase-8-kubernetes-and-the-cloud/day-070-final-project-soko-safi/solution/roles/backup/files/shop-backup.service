@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up the shop's database and try the backup
+After=mysql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/shop-backup

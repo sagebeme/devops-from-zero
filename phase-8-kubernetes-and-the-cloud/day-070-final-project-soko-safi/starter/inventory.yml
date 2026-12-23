@@ -1,0 +1,13 @@
+web:
+  hosts:
+    web-01:
+    web-02:
+db:
+  hosts:
+    db-01:
+lb:
+  hosts:
+    lb-01:
+mon:
+  hosts:
+    mon-01:

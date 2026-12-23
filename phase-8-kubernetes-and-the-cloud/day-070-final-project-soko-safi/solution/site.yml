@@ -1,0 +1,42 @@
+# Soko Safi, from empty servers: first the data, then the shops, the door, and the watchman.
+- name: Ask every server about itself
+  hosts: all
+  gather_facts: true
+
+- name: The database and its backup
+  hosts: db
+  become: true
+  roles:
+    - role: firewall
+      firewall_open:
+        - { port: 3306, from: web-01 }
+        - { port: 3306, from: web-02 }
+    - role: database
+    - role: backup
+
+- name: The web servers
+  hosts: web
+  become: true
+  roles:
+    - role: firewall
+      firewall_open:
+        - { port: 8000, from: lb-01 }
+        - { port: 8000, from: mon-01 }
+    - role: shop
+
+- name: The door
+  hosts: lb
+  become: true
+  roles:
+    - role: firewall
+      firewall_open:
+        - { port: 80 }
+        - { port: 443 }
+    - role: door
+
+- name: The watchman
+  hosts: mon
+  become: true
+  roles:
+    - role: firewall
+    - role: monitoring

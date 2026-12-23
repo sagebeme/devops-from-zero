@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Back up the shop's database, prove that the backup can be restored, and only then keep it. Runs as root, every night.
+# Write your answer below this line.

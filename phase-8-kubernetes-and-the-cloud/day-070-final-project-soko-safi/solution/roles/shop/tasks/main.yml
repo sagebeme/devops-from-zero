@@ -1,0 +1,43 @@
+# The shop: its user, its program, its settings and its service.
+- name: The shop has its own user
+  ansible.builtin.user:
+    name: duka
+    system: true
+    create_home: false
+    shell: /usr/sbin/nologin
+
+- name: The folders are there
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: [/srv/duka/app, /etc/duka]
+
+- name: The program is in place
+  ansible.builtin.copy:
+    src: /shop/duka.py
+    dest: /srv/duka/app/duka.py
+    mode: "0644"
+  notify: Restart the shop
+
+- name: The settings are in place
+  ansible.builtin.template:
+    src: duka.env.j2
+    dest: /etc/duka/duka.env
+    mode: "0600"
+  no_log: true
+  notify: Restart the shop
+
+- name: The service is in place
+  ansible.builtin.template:
+    src: duka.service.j2
+    dest: /etc/systemd/system/duka.service
+    mode: "0644"
+  notify: Restart the shop
+
+- name: The shop is running, and starts by itself
+  ansible.builtin.systemd_service:
+    name: duka
+    state: started
+    enabled: true
+    daemon_reload: true
