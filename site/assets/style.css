@@ -70,11 +70,17 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 .frame g.new { color: var(--marigold); }
 
 /* the days */
-.phase { padding-block: clamp(36px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+.phase { border-bottom: 1px solid var(--line); }
 .phase:nth-of-type(even) { background: var(--ground-2); }
-.phase .wrap { display: grid; gap: 20px 56px; }
-.phase h2 { font-size: clamp(1.875rem, 3.6vw, 2.75rem); }
-.phase .about p { margin: 12px 0 0; max-width: 46ch; }
+.phase summary { cursor: pointer; list-style: none; padding-block: 20px; }
+.phase summary::-webkit-details-marker { display: none; }
+.phase summary .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.phase summary h2 { flex: 1 1 14em; color: var(--ink); font-size: clamp(1.625rem, 3vw, 2.25rem); }
+.phase summary h2::before { content: "+"; display: inline-block; width: 1.1em; }
+.phase[open] summary h2::before { content: "\2212"; }
+.phase summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.phase div.wrap { display: grid; gap: 20px 56px; padding-block: 8px clamp(36px, 5vw, 64px); }
+.phase .about p { margin: 0 0 12px; max-width: 46ch; }
 .days { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .days li { display: grid; grid-template-columns: 3.2ch minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .phase:nth-of-type(even) .days li { border-color: color-mix(in srgb, var(--ink) 18%, transparent); }
@@ -82,7 +88,7 @@ code, pre { font-family: var(--mono); font-size: 0.875em; }
 .days a { font-weight: 600; }
 .days .what { grid-column: 2; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; }
 .days .ok { background: var(--marigold); color: var(--on-marigold); font-size: 0.8125rem; font-weight: 700; padding: 1px 6px; }
-@media (min-width: 900px) { .phase .wrap { grid-template-columns: 4fr 7fr; } .phase .about { position: sticky; top: 24px; align-self: start; } }
+@media (min-width: 900px) { .phase div.wrap { grid-template-columns: 4fr 7fr; } .phase .about { position: sticky; top: 24px; align-self: start; } }
 
 /* how it goes */
 .how { padding-block: clamp(40px, 6vw, 80px); }
