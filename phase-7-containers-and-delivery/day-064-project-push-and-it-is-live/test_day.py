@@ -60,6 +60,7 @@ def test_other_branches_do_nothing(pair):
 def test_five_releases_are_kept_and_kata(pair):
     dev, web = pair
     for i in range(6):
+        web.run("systemctl reset-failed duka", user="root").check()   # systemd refuses a sixth restart within 10 seconds
         push(dev, f"sed -i 's/<h1>Karibu[0-9 ]*/<h1>Karibu {i} /' duka.py", f"Change {i}").check()
     assert "Karibu 5" in live(dev)
     assert len(web.run("ls /srv/duka/releases").lines) == 5
