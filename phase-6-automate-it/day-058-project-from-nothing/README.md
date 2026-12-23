@@ -18,7 +18,7 @@ What you have already:
 
 | Role | From | Its job |
 |---|---|---|
-| `firewall` | Days 30, 43 | port 22 from anywhere, one more port from certain machines only |
+| `firewall` | Days 29, 43 | port 22 from anywhere, one more port from certain machines only |
 | `database` | Days 43, 44 | MySQL's settings, the shop's data from the backup, one user for each web server |
 | `shop` | Day 54 | the program, its settings, its service |
 | `door` | Day 53 | HAProxy, with the web servers from the inventory |
@@ -77,7 +77,7 @@ Restarting isn't enough. HAProxy needs up to two seconds to notice that a server
 
 - **`'dict object' has no attribute 'default_ipv4'`**: that server wasn't asked for its facts. A first play with `hosts: all` and nothing else does it.
 - **`ufw` always says "changed"**: `changed_when: "'Skipping' not in result.stdout"`, and turn the firewall on only if `ufw status` says it's off.
-- **You locked yourself out**: port 22 first, then switch it on (Day 30).
+- **You locked yourself out**: port 22 first, then switch it on (Day 29).
 - **MySQL refuses the shop**: which address does the user have? `SELECT user, host FROM mysql.user`.
 - **The second run isn't `changed=0`**: `--diff` shows which task can't make up its mind.
 
