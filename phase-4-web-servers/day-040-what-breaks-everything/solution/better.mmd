@@ -1,0 +1,11 @@
+flowchart LR
+    visitor --> lb-01
+    visitor --> lb-02
+    lb-01 --> web-01
+    lb-01 --> web-02
+    lb-02 --> web-01
+    lb-02 --> web-02
+    web-01 --> db-01
+    web-01 --> db-02
+    web-02 --> db-01
+    web-02 --> db-02
