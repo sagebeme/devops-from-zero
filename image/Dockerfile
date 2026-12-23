@@ -10,8 +10,8 @@ RUN rm -f /etc/dpkg/dpkg.cfg.d/excludes \
  && apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends \
       systemd systemd-sysv dbus sudo adduser openssh-server openssh-client \
-      nginx haproxy gunicorn python3-flask python3-pymysql python3-requests certbot \
-      ufw iproute2 iputils-ping bind9-dnsutils traceroute tcpdump netcat-openbsd curl ca-certificates \
+      nginx haproxy gunicorn python3-flask python3-pymysql python3-requests python3-pytest python3-yaml certbot \
+      ufw iproute2 iputils-ping bind9-dnsutils bind9-utils traceroute tcpdump netcat-openbsd curl ca-certificates \
       cron logrotate rsync git nano less tree file man-db manpages jq procps psmisc lsof strace \
       shellcheck apache2-utils prometheus-node-exporter bsdextrautils \
  && if [ "$(dpkg-divert --truename /usr/bin/man)" != /usr/bin/man ]; then \

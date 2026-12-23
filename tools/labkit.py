@@ -5,6 +5,7 @@ A day says which servers it needs in its lab.env file:
     SERVERS="web-01 web-02"    their names; one Docker container each
     IMAGE=server               server, data (adds MySQL) or control (adds Ansible, Puppet, OpenTofu)
     CONTROL="control-01"       servers in the list that use the control image instead (optional)
+    SSH_KEY="id_ed25519"       make this SSH key for Amina on the first server, and let it into the others (optional)
 
 Each server sees these folders from your laptop, and can't change them:
 
@@ -77,7 +78,7 @@ def find_day(number: int) -> Path:
 
 def read_env(day: Path) -> dict[str, str]:
     """The settings in the day's lab.env, or one ordinary server called web-01 if it has none."""
-    settings = {"SERVERS": "web-01", "IMAGE": "server", "CONTROL": ""}
+    settings = {"SERVERS": "web-01", "IMAGE": "server", "CONTROL": "", "SSH_KEY": ""}
     path = day / "lab.env"
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -156,6 +157,8 @@ def start(day: Path, work: Path, prefix: str, booted: bool = True) -> dict[str, 
             stop(prefix)
             raise LabError(f"{name} didn't start: {started.err.strip()}")
         servers[name] = Server(name, container)
+    if settings["SSH_KEY"]:
+        share_key(settings["SSH_KEY"], list(servers.values()))
     for server in servers.values():
         if booted and not server.wait("systemctl is-system-running 2>&1 | grep -qE 'running|degraded'", 40):
             stop(prefix)
@@ -166,6 +169,14 @@ def start(day: Path, work: Path, prefix: str, booted: bool = True) -> dict[str, 
                 stop(prefix)
                 raise LabError(f"setup.sh failed in {server.name}:\n{done.out}{done.err}")
     return servers
+
+
+def share_key(name: str, servers: list[Server]) -> None:
+    """Make an SSH key pair for Amina on the first server, and add its public half to the others."""
+    made = f"mkdir -p -m 700 .ssh && ssh-keygen -q -t ed25519 -N '' -C amina@practice-key -f .ssh/{name} && cat .ssh/{name}.pub"
+    public = servers[0].run(made).check().out
+    for server in servers[1:]:
+        server.run("mkdir -p -m 700 .ssh && cat >> .ssh/authorized_keys && chmod 600 .ssh/authorized_keys", stdin=public).check()
 
 
 def running(prefix: str) -> dict[str, Server]:
