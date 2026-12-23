@@ -1,0 +1,4 @@
+first_run_after_0907_for_*/20=
+runs_per_day_for_0_*/6=
+runs_per_week_for_30_8_1-5=
+utc_time_for_0600_nairobi=

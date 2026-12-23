@@ -1,0 +1,8 @@
+# Runs /srv/duka/report once, as amina.
+[Unit]
+Description=Duka Letu's end-of-day report
+
+[Service]
+Type=oneshot
+User=amina
+ExecStart=/srv/duka/report

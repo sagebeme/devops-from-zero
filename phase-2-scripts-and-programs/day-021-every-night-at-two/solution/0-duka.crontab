@@ -1,0 +1,6 @@
+# fetch-prices: every day at 05:45
+# clear-photos: Sundays at 23:00
+# check-stock: every 10 minutes, never two at once
+45 5 * * * /srv/duka/fetch-prices
+0 23 * * 0 /srv/duka/clear-photos
+*/10 * * * * /usr/bin/flock -n /tmp/check-stock.lock /srv/duka/check-stock
