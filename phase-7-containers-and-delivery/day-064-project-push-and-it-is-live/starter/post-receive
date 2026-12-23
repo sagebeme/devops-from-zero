@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Runs on the server after each push: check, put in place, switch, ask if it's well, go back if not. Only for main.
+# Write your answer below this line.

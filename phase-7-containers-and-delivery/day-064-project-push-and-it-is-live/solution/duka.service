@@ -1,0 +1,15 @@
+# The shop, from whichever release is current.
+[Unit]
+Description=Duka Letu's shop
+
+[Service]
+User=duka
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+StateDirectory=duka
+Environment=DUKA_DATA=/var/lib/duka/duka.db
+EnvironmentFile=/srv/duka/current/version.env
+ExecStart=/usr/bin/gunicorn --chdir /srv/duka/current --bind 0.0.0.0:80 --threads 4 --no-control-socket duka:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

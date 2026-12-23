@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Runs on the server after each push: check, put in place, switch, ask if it's well, go back if not. Only for main.
+set -euo pipefail
+repo=/srv/git/shop.git
+home=/srv/duka
+
+# switch FOLDER: make it the current release, and restart the shop.
+switch() {
+  ln -sfn "$1" "$home/current.new"
+  mv -T "$home/current.new" "$home/current"
+  sudo /usr/bin/systemctl restart duka
+}
+
+# well: true if the shop answers within 10 seconds.
+well() {
+  for _ in $(seq 20); do
+    if curl -sf -m 2 http://127.0.0.1/readyz > /dev/null; then return 0; fi
+    sleep 0.5
+  done
+  return 1
+}
+
+deploy() {
+  local commit=$1 new="$home/releases/$1" old
+  old=$(readlink "$home/current" || true)
+  rm -rf "$new"
+  mkdir "$new"
+  git --git-dir="$repo" archive "$commit" | tar -x -C "$new"
+  echo "APP_VERSION=${commit:0:7}" > "$new/version.env"
+
+  echo "Testing ${commit:0:7}..."
+  if ! (cd "$new" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest 2>&1); then
+    rm -rf "$new"
+    echo "A test is red. The shop stays as it was."
+    return 1
+  fi
+
+  switch "$new"
+  if ! well; then
+    if [ -n "$old" ]; then switch "$old"; fi
+    rm -rf "$new"
+    echo "${commit:0:7} didn't get well. The version before is back."
+    return 1
+  fi
+  echo "${commit:0:7} is live."
+  touch "$new"
+  find "$home/releases" -mindepth 1 -maxdepth 1 -printf '%T@ %p\n' | sort -rn | tail -n +6 | cut -d ' ' -f 2- | xargs -r rm -rf
+}
+
+exec 9> "$home/lock"
+flock 9
+while read -r _ commit ref; do
+  if [ "$ref" = refs/heads/main ] && [[ ! "$commit" =~ ^0+$ ]]; then deploy "$commit"; fi
+done
