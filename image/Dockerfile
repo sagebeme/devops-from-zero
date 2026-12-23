@@ -42,7 +42,8 @@ RUN apt-get update -qq \
  && systemctl disable mysql >/dev/null 2>&1; rm -rf /var/lib/apt/lists/*
 COPY mysql-for-a-laptop.cnf /etc/mysql/mysql.conf.d/00-laptop.cnf
 # MySQL ignores settings files that everyone may write to, which is how files look when they come from a Windows disk.
-RUN chmod 644 /etc/mysql/mysql.conf.d/00-laptop.cnf
+RUN chmod 644 /etc/mysql/mysql.conf.d/00-laptop.cnf \
+ && rm -f /var/lib/mysql/auto.cnf  # MySQL's own identity: without this, every practice server would claim the same one
 
 FROM server AS monitor
 COPY --from=prom/prometheus:v3.17.0 /bin/prometheus /bin/promtool /usr/local/bin/
