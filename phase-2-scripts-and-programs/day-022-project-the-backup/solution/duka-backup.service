@@ -1,0 +1,7 @@
+# Runs /usr/local/bin/duka-backup once.
+[Unit]
+Description=Back up Duka Letu's data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/duka-backup
