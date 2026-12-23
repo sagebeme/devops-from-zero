@@ -1,0 +1,16 @@
+# Runs the shop with Gunicorn on 127.0.0.1:8000 as the user duka.
+[Unit]
+Description=Duka Letu's shop
+After=network.target
+
+[Service]
+User=duka
+EnvironmentFile=/etc/duka/duka.env
+StateDirectory=duka
+ExecStart=/usr/bin/gunicorn --chdir /srv/duka/app --bind 127.0.0.1:8000 --workers 1 --threads 4 --no-control-socket duka:app
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
