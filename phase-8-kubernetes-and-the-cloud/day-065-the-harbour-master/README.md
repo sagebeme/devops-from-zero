@@ -13,6 +13,7 @@ Do you need it? For one shop on two servers: no. Day 58 is simpler and cheaper. 
 - **A cluster** is a group of computers, called **nodes**, with Kubernetes on them. Yours has one node, which is a container on your laptop. The tool **kind** makes it.
 - **A pod** is the smallest thing Kubernetes runs: one container (sometimes a few) with an address. Pods come and go. Never get attached to one.
 - **A Deployment** says "I want this many pods, made like this". If one disappears, it makes another.
+- **Two pods of the shop are two copies of one program**, not two services. [Day 61](../../phase-7-containers-and-delivery/day-061-the-whole-shop-in-one-file/README.md#one-program-or-many) explains the difference.
 - You write what you want in YAML, a **manifest**, and `kubectl` hands it over:
 
 ```yaml
