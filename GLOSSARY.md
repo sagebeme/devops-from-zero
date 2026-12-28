@@ -62,7 +62,9 @@ Every word is explained in the lesson where you first need it. Here it is again,
 - **load balancer**: the front door that shares visitors between servers (38)
 - **localhost**: this machine itself, `127.0.0.1` (23)
 - **metric**: a number about a system, measured again and again (46)
+- **microservices**: several small programs, each with its own job, that talk over a network (61)
 - **module**: in Ansible, a tool for one kind of thing (52). In OpenTofu, a mould for things that belong together (57)
+- **monolith**: one program that does everything. Often the right choice (61)
 - **Nagios**: an older monitoring program that checks and rings. This course uses Prometheus
 - **Nginx**: a web server, and a reverse proxy (32, 35)
 - **OpenTofu**: orders servers and other things from a file. The free sibling of Terraform (56)
