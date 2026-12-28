@@ -66,6 +66,35 @@ The shop's image is yesterday's (`shop/`). `door.conf` (Nginx), `schema.sql` and
 
 In `kata.sh`: the argument is a file name. Write a dump of the database `duka` there with `mysqldump` *inside* the container: `docker compose exec -T db ...`. (`-T`: no terminal, because the output goes to a file.) The password isn't in the script: the container knows it. Check that the last line says `Dump completed`. If not, remove the file and end with 1.
 
+## One program, or many?
+
+Three containers, and Compose calls each one a service. So are these "microservices"? No. Here are two words you'll hear at work:
+
+- A **monolith** is one program that does everything.
+- **Microservices** are several small programs, each with its own job, that talk to each other over a network. Each can be deployed without the others.
+
+Count the programs somebody wrote for this shop: one, `duka.py`. It makes the page, lists the products and takes the orders. MySQL and Nginx stand beside it as helpers. So the shop is a monolith in a container, and that's no insult.
+
+**What splitting costs you**, who has to run it:
+
+- **Calls can fail.** Inside one program, one part simply asks another. Over a network the answer can be late, or never come, and every program needs a plan for that.
+- **One transaction no longer covers everything.** A transaction is a group of changes that a database saves together, or not at all. If each program has its own database, one can save its half while the other fails.
+- **There's more of everything**: more to deploy, watch, back up and secure, and more logs to search at night.
+
+| Stay with one program when... | Split a part off when... |
+|---|---|
+| the team is small, or just starting | several teams keep waiting for each other |
+| you're still finding out what the app should do | one part needs far more computers than the rest |
+| money or stock must be saved together, or not at all | one part must keep working when another breaks |
+
+Three cases from this shop:
+
+- **Orders apart from products? A mistake.** For each order, `duka.py` looks up the price, and the database refuses an order for a product that doesn't exist (`FOREIGN KEY` in `schema.sql`). Split them, each with its own database, and that check is gone. When the products program is down, nobody can order.
+- **More visitors? Not a reason yet.** Run a second copy of the whole program behind a load balancer, as on Day 38. Two copies of one program are still a monolith.
+- **A text message to each customer?** The shop doesn't send any today. If it did, a small separate program could make sense: when the phone company is slow, the shop still takes orders, and the messages go out later.
+
+**The rule of thumb:** start with one tidy program. Split off a part only when you can name the problem it solves.
+
 ## When you're stuck
 
 - **You changed `users.sh`, and nothing happens**: the volume isn't empty any more, so it doesn't run. For practice data: `down -v`.
@@ -77,3 +106,5 @@ In `kata.sh`: the argument is a file name. Write a dump of the database `duka` t
 
 - [Docker Compose: the file](https://docs.docker.com/reference/compose-file/) and [startup order](https://docs.docker.com/compose/how-tos/startup-order/)
 - [The MySQL image](https://hub.docker.com/_/mysql)
+- [James Lewis and Martin Fowler: Microservices](https://martinfowler.com/articles/microservices.html) and [Martin Fowler: Monolith First](https://martinfowler.com/bliki/MonolithFirst.html)
+- [Microsoft: microservices, what they give and what they cost](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices)
