@@ -26,6 +26,7 @@ apropos compress         # search all the manual pages' titles for a word
 - A command can start from the middle too: `tail -n +3` prints *from* line 3 to the end. The manual page says so; go and find that line.
 - `|` sends what one command prints into the next one. It's called a **pipe**, and Day 6 is all about it: `head -n 8 file | tail -n 1` prints only line 8.
 - **Ctrl-C** stops a running command. **Tab** finishes a file name for you. The **up arrow** brings back your last command. Use Tab all day long: it's quicker and it can't misspell.
+- **Would you rather ask an AI?** Try the manual first: it's free, and it describes the version on this server. Then read [Learning with AI tools](../../WORKING-WITH-AI.md).
 
 ## Steps
 

@@ -1439,6 +1439,10 @@ window.COURSE = {
    "title": "How we write things"
   },
   {
+   "path": "WORKING-WITH-AI.md",
+   "title": "Learning with AI tools"
+  },
+  {
    "path": "SOURCES.md",
    "title": "Sources"
   },

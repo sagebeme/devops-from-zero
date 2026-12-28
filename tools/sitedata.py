@@ -19,6 +19,7 @@ GUIDES = [
     ("SYLLABUS.md", "All seventy days"),
     ("GLOSSARY.md", "Glossary"),
     ("CODING-RULES.md", "How we write things"),
+    ("WORKING-WITH-AI.md", "Learning with AI tools"),
     ("SOURCES.md", "Sources"),
 ]
 
