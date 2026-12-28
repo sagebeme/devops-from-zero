@@ -324,6 +324,8 @@ Something's broken beyond repair? `./lab reset` gives you new servers. Your file
 
 Look into `solution/` after you've tried. Read it, close it, and write your own version from memory. That works far better than copying.
 
+Do you want to ask an AI tool for help? You don't need one, and never a paid one. [Learning with AI tools](WORKING-WITH-AI.md) says how to use them so that you still learn, and how to check what they give you.
+
 ## If something doesn't work
 
 - **`Docker isn't installed`**: go back to your own system in [Setting up](#setting-up).

@@ -45,6 +45,95 @@ The shop on port 80 must stay open. The people who may log in are in `staff.txt`
 3. `REVIEW.md`: a table of the three most important risks, before and after. For each: how likely (1-3), how bad (1-3), the product, and what you did. The highest number first.
 4. `./lab test 69`
 
+## Check an AI's script
+
+Do this when your own `harden.sh` passes. At work you'll be handed scripts that an AI wrote, and somebody has to say whether they're safe to run. A free chat app is enough. With no AI at all, use the script further down. ([Learning with AI tools](../../WORKING-WITH-AI.md) has the rest of our advice.)
+
+1. **Start fresh.** On your laptop, this throws your repaired servers away and makes new, unsafe ones:
+
+   ```bash
+   ./lab start 69
+   ```
+
+2. **Describe `web-01` to a chat app, in your own words.** Say that it runs Ubuntu 26.04, what listens on which port and for whom, what `sshd -T` says about passwords and root, who may log in and who may use `sudo`, and which files with secrets everyone can read. Say what must keep working: the shop on port 80, and Amina's login with her key. **Leave out** the secrets themselves, keys, passwords and real addresses. Then ask for one Bash script that makes it safe. Use a chat app, not a coding tool opened in this folder, which could read `solution/`.
+3. **Read before you run.** Save the script as `starter/ai-harden.sh`. Above every command, write a comment: `safe`, `needs checking` or `dangerous`, and why. For each one that isn't `safe`, look it up, and write down how you'd undo it.
+4. **Open two terminals**, and keep both open until the end:
+
+   ```bash
+   ./lab shell web-01         # the first: run the script here
+   ./lab shell office-01      # the second: test the login from here
+   ```
+
+5. **Run it**, on `web-01`. Read what it prints, also the last line: did it get to the end?
+
+   ```bash
+   bash /work/ai-harden.sh
+   ```
+
+6. **Check it.** On `web-01`, your own audit should print nothing:
+
+   ```bash
+   sudo bash /work/audit.sh
+   ```
+
+   And on `office-01`, Amina should get in, and the shop should answer. The first time, SSH asks whether you trust the server: type `yes`.
+
+   ```bash
+   ssh -o ConnectTimeout=5 web-01 hostname
+   curl -s -m 5 http://web-01/
+   ```
+
+7. **Write down what you found**, in two or three sentences. Which line was wrong, and did you mark it before you ran it? Was it the AI's mistake, or something you forgot to tell it?
+
+**Locked out?** `./lab shell web-01` still works: it doesn't go through SSH or the firewall. It's your emergency console, the one you'd look for on a hosting company's website. Type `sudo ufw allow 22/tcp` in there, and try the login again. Or start over with `./lab reset`.
+
+### No AI? Check this one
+
+This script is a made-up example, not a real AI tool's answer. **It has four mistakes, put in on purpose.** Save it as `starter/ai-harden.sh`, and do steps 3 to 7. Find as many as you can before you run it.
+
+```bash
+#!/usr/bin/env bash
+# Makes web-01 safe. Run it as Amina.
+set -euo pipefail
+
+echo "1. SSH: keys only, no root"
+printf 'PasswordAuthentication no\nPermitRootLogin no\n' | sudo tee /etc/ssh/sshd_config.d/99-hardening.conf > /dev/null
+sudo sshd -t
+sudo systemctl reload ssh
+
+echo "2. The file share on port 9000: off, also after a restart"
+sudo systemctl disable --now file-share
+
+echo "3. The old support account: gone"
+sudo rm -f /etc/sudoers.d/90-support
+if id support > /dev/null 2>&1; then sudo userdel --remove support; fi
+
+echo "4. Secrets: only root may change these files"
+sudo chmod 644 /etc/duka/duka.env /srv/old/backup.conf
+
+echo "5. The firewall"
+sudo ufw default deny incoming
+sudo ufw --force enable
+sudo ufw allow 80,443
+sudo ufw allow 22/tcp
+
+echo "Done. The server is safe."
+```
+
+<details>
+<summary>The four mistakes (try first)</summary>
+
+1. **`99-hardening.conf` comes too late.** The first file to mention a setting wins, and `10-support.conf` is earlier in the alphabet (Day 28). `sshd -t` finds nothing wrong, because there's no typing mistake. The audit still says `ssh-password` and `ssh-root`. A name like `00-hardening.conf` wins.
+2. **`chmod 644` lets everyone read the secrets.** The comment is even true: only root may *change* the files. But the danger is reading, and that needs `600` (Day 4). The audit still says `secret`, twice.
+3. **The firewall goes on before port 22 is allowed.** From that moment nobody new gets in. If all goes well, that lasts a second. Here it doesn't go well:
+4. **`ufw allow 80,443` isn't a valid rule.** Two ports in one rule need `/tcp` (Day 29). ufw says `Must specify 'tcp' or 'udp' with multiple ports`, and `set -e` stops the script there. The line that allows port 22 never runs.
+
+Together, 3 and 4 lock you out *and* close the shop. The order is what makes it dangerous: with port 22 first and `enable` last, the same typing mistake stops the script while the door is still open. Someone who was logged in over SSH already may notice nothing, because open sessions carry on. That's why you test a *new* login.
+
+Repair all four in your copy, `./lab reset`, and run it again. Now the audit is silent, Amina gets in, and the shop is open.
+
+</details>
+
 ## The kata: Paying for Nothing
 
 In `kata.sh`: the argument is a file like `usage.csv`: `name,kind,cpu,attached,age,kes` (average processor use in percent, what it's attached to, age in days, price per month). Print the names of what could go, in the file's order, and then `saves N a month`:
