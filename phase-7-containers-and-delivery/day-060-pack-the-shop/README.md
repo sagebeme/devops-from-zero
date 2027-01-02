@@ -49,6 +49,34 @@ docker history duka:1.0                 # the layers, with their sizes
 
 `kata/make.py` turns `kata/products.csv` into a web page. You need Python to make the page, and not to show it. In `kata/Dockerfile`, use two stages: the first, called `make`, from `python:3.14-slim`, runs the script. The second, from `nginx:1.30-alpine`, takes only the finished `index.html` with `COPY --from=make`. The image has no Python in it.
 
+## How big may the box be?
+
+Every server that runs the shop has to download the image first. At night, with a server down and a new one starting, somebody waits for that download. So size is worth a limit, and the limit is worth a check.
+
+**A true story about size.** In 2025 the game Helldivers 2 took up about 154 GB on a PC. Many files were in there several times, [on purpose](https://steamcommunity.com/games/553850/announcements/detail/543369627969783287): an old hard disk reads faster when a copy is close by. The makers feared that without the copies, loading could take 10 times as long. That number came from the industry, not from their own game. Then [they measured](https://steamcommunity.com/games/553850/announcements/detail/491583942944621372). On old disks it was a few seconds longer, and only about 11% of players had one. Without the copies, the game is about 23 GB.
+
+Nobody had been careless. Somebody did a favour for slow disks, and it took a long time before anyone checked whether it still helped. Images grow the same way: a tool for one bad night, a bigger base image to get past an error, a cache nobody clears.
+
+1. **Look**: `docker history duka:1.0`. Which line is the biggest? Is it yours, or the base image's?
+2. **Set a limit** a little above today's size, and write it in a script:
+
+   ```bash
+   #!/usr/bin/env bash
+   set -euo pipefail
+
+   limit=$((200 * 1000 * 1000)) # bytes: choose yours
+   size=$(docker image inspect --format '{{.Size}}' duka:1.0)
+   if ((size > limit)); then
+     echo "duka:1.0 is $size bytes, and the limit is $limit" >&2
+     exit 1
+   fi
+   ```
+
+   In a pipeline (Day 62), this stops an image that grew by accident. If it grew for a good reason, raise the limit in the same commit and say why.
+3. **Ask of each extra thing**: who needs it, what does it cost, and did we measure that? Write the answer as a comment beside the line. Then the next person can check whether it's still true.
+
+Don't chase the last megabyte. An image that's small enough and easy to read beats a tiny one nobody dares to change.
+
 ## When you're stuck
 
 - **`COPY failed: file not found`**: the path counts from the folder at the end of `docker build`, and `.dockerignore` hides files too.
@@ -60,3 +88,4 @@ docker history duka:1.0                 # the layers, with their sizes
 
 - [Docker: building best practices](https://docs.docker.com/build/building/best-practices/) and the [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
 - [hadolint](https://github.com/hadolint/hadolint)
+- Helldivers 2, from its makers: [why the game was so big](https://steamcommunity.com/games/553850/announcements/detail/543369627969783287) and [what they measured](https://steamcommunity.com/games/553850/announcements/detail/491583942944621372)
